@@ -255,7 +255,7 @@ function openNearbyShops(){
  renderNearbyShopCategories();
  const loc=confirmedNearbyLocation();
  $('nearbyShopsPanel').classList.remove('hidden');
- if(!loc){$('nearbyShopsLocation').textContent=ui[2];$('arrivalGuide').scrollIntoView({behavior:'smooth',block:'center'});}
+ if(!loc){$('nearbyShopsLocation').textContent=ui[2];$('nearbyShopsPanel').scrollIntoView({behavior:'smooth',block:'start'});}
  else {$('nearbyShopsLocation').textContent=(lang==='hi'?'✓ पुष्टि किया गया स्थान: ':lang==='mr'?'✓ निश्चित केलेले ठिकाण: ':lang==='gu'?'✓ પુષ્ટિ કરેલું સ્થાન: ':lang==='kn'?'✓ ದೃಢಪಡಿಸಿದ ಸ್ಥಳ: ':lang==='te'?'✓ నిర్ధారించిన స్థానం: ':lang==='ta'?'✓ உறுதிப்படுத்திய இடம்: ':'✓ Confirmed location: ')+loc;$('nearbyShopsPanel').scrollIntoView({behavior:'smooth',block:'start'});}
 }
 function searchNearbyShop(index){
