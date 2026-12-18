@@ -227,7 +227,7 @@ if(i===2){const panel=document.createElement('div');panel.className='item';panel
 <option value="Vani and Saptashrungi, Nashik district">Vani &amp; Saptashrungi</option>
 <option value="Yeola and Chandwad, Nashik district">Yeola &amp; Chandwad</option>
 </select><label for="stayType" style="display:block;font-weight:700;margin:10px 0 5px">Accommodation type</label><select id="stayType" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="budget hotels and lodges">Budget</option><option value="standard hotels">Standard hotels</option><option value="premium hotels">Premium hotels</option><option value="dormitory accommodation">Dormitories</option><option value="dharamshalas">Dharamshalas</option></select><label for="stayBudget" style="display:block;font-weight:700;margin:10px 0 5px">Budget per person / night (dormitories) or room / night (hotels)</label><select id="stayBudget" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="">Any budget</option><option value="under ₹300">Under ₹300</option><option value="₹300 to ₹500">₹300–₹500</option><option value="₹500 to ₹1,000">₹500–₹1,000</option><option value="₹1,000 to ₹2,000">₹1,000–₹2,000</option><option value="above ₹2,000">Above ₹2,000</option></select><button class="btn green" id="staySearch" type="button" style="width:100%;margin-top:12px">Search accommodation on Google Maps ↗</button><p style="font-size:12px;color:var(--muted);margin-bottom:0">Map listings and prices may be incomplete or outdated. Contact the property directly to confirm room rent, availability and booking terms. Kumbha Mitra does not currently verify or book rooms.</p>`;$('detailList').appendChild(panel);const stayTypeSelect=$('stayType');const dharamshalaOption=[...stayTypeSelect.options].find(o=>o.value==='dharamshalas');const updateStayTypes=()=>{const isNashikRoad=$('stayArea').value==='Nashik Road and Deolali, Nashik';dharamshalaOption.disabled=isNashikRoad;dharamshalaOption.textContent=isNashikRoad?'Dharamshalas (not listed for Nashik Road)':'Dharamshalas';if(isNashikRoad&&stayTypeSelect.value==='dharamshalas')stayTypeSelect.value='budget hotels and lodges'};$('stayArea').addEventListener('change',updateStayTypes);updateStayTypes();$('staySearch').onclick=()=>{const area=$('stayArea').value;const type=$('stayType').value;const budget=$('stayBudget').value;const budgetText=budget?' with prices '+budget:'';window.open(mapsSearch(type+' in '+area+budgetText),'_blank','noopener')};}window.scrollTo(0,0)}
-$('back').onclick=()=>{$('detail').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo(0,0)};window.kumbhaSetLanguage=function(code){if(!Object.prototype.hasOwnProperty.call(DATA,code))return;try{restoreMarathiText();lang=code;render();refresh();if(lang==='mr')localizeMarathiSafely(document.body);}catch(error){console.error('Kumbha Mitra language switch failed:',error);const status=$('languageLabel');if(status)status.textContent='भाषा बदलताना अडचण आली. कृपया पृष्ठ रिफ्रेश करा.';}};document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>window.kumbhaSetLanguage(b.dataset.lang)));
+$('back').onclick=()=>{$('detail').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo(0,0)};window.kumbhaSetLanguage=function(code){if(!Object.prototype.hasOwnProperty.call(DATA,code))return;try{mrObserver.disconnect();mrObserver.takeRecords();restoreMarathiText();lang=code;render();refresh();if(lang==='mr')localizeMarathiSafely(document.body);mrObserver.observe(document.body,{subtree:true,childList:true});}catch(error){console.error('Kumbha Mitra language switch failed:',error);try{mrObserver.observe(document.body,{subtree:true,childList:true});}catch(_e){}const status=$('languageLabel');if(status)status.textContent='भाषा बदलताना अडचण आली. कृपया पृष्ठ रिफ्रेश करा.';}};document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>window.kumbhaSetLanguage(b.dataset.lang)));
 
 const nearbyShopCategories={
  en:[['🛒','General & Kirana Stores','grocery stores and kirana shops'],['🍽️','Restaurants & Food','restaurants and food outlets'],['🥐','Bakery & Cake Shops','bakeries and cake shops'],['🍬','Sweet Shops','sweet shops and mithai stores'],['🍎','Fruit Shops','fruit shops and fruit markets'],['🧵','Tailoring Shops','tailors and tailoring shops'],['👕','Clothing & Footwear','clothing and footwear stores'],['💍','Imitation Jewellery Shops','imitation jewellery shops'],['💄','Cosmetics & Beauty Stores','cosmetics and beauty supply stores'],['💊','Medical & Pharmacies','medical stores and pharmacies'],['💧','Water & Daily Needs','packaged drinking water and daily needs stores'],['📱','Mobile Shops & Repair','mobile phone shops and repair'],['🖨️','Photocopy, Printing & Stationery','photocopy printing and stationery shops'],['🎁','Gift Shops & Souvenir Stores','gift shops and souvenir stores'],['🧺','Laundry & Dry Cleaning','laundry and dry cleaning services'],['💈','Salons & Barber Shops','salons and barber shops'],['👓','Optical Shops','optical shops and eyewear stores'],['🧳','Luggage & Travel Accessories','luggage and travel accessories shops'],['🪔','Pooja Samagri Shops','pooja samagri and puja item shops'],['💐','Flower & Garland Shops','flower shops and garland sellers']],
@@ -516,27 +516,23 @@ const MR_TEXT={
 };
 const mrOriginalAttrs=new Map();
 const mrOriginalTextAttrs=new Map();
-// Pre-sort longer phrases once. This avoids sorting the full translation dictionary
-// for every text node, which could make the page unresponsive on mobile devices.
+// Build one combined matcher once. This avoids checking hundreds of phrases
+// separately for every text node, which can freeze slower phones and laptops.
 const MR_PHRASES=Object.entries(MR_TEXT).filter(([source])=>source.length>15).sort((a,b)=>b[0].length-a[0].length);
+const MR_PHRASE_RE=MR_PHRASES.length?new RegExp(MR_PHRASES.map(([source])=>source.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null;
 const mrOriginalNodes=new Map();
 function translateMarathiNode(node){
  if(lang!=='mr'||!node||node.nodeType!==Node.TEXT_NODE)return;
  const raw=node.nodeValue,trimmed=raw.trim();
  if(!trimmed)return;
  let translated=MR_TEXT[trimmed];
- if(translated===undefined){
-   let candidate=raw;
-   for(const [source,target] of MR_PHRASES){
-     if(candidate.includes(source))candidate=candidate.split(source).join(target);
-   }
-   if(candidate!==raw)translated=candidate;
+ if(translated===undefined && MR_PHRASE_RE && raw.length<1200){
+   translated=raw.replace(MR_PHRASE_RE,match=>MR_TEXT[match]||match);
+   if(translated===raw)translated=undefined;
  }
- if(translated!==undefined){
-   const lead=raw.match(/^\s*/)?.[0]||'';
-   const tail=raw.match(/\s*$/)?.[0]||'';
-   const next=lead+translated+tail;
-   if(next!==raw)node.nodeValue=next;
+ if(translated!==undefined && translated!==raw){
+   if(!mrOriginalNodes.has(node))mrOriginalNodes.set(node,raw);
+   node.nodeValue=translated;
  }
 }
 function applyMarathiText(root=document.body){
@@ -560,14 +556,9 @@ function applyMarathiText(root=document.body){
  }
 }
 function localizeMarathiSafely(root=document.body){
- if(!root)return;
- if(root.nodeType===Node.TEXT_NODE){
-   if(!mrOriginalNodes.has(root))mrOriginalNodes.set(root,root.nodeValue);
-   translateMarathiNode(root);return;
- }
- const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
- while((node=walker.nextNode()))if(!mrOriginalNodes.has(node))mrOriginalNodes.set(node,node.nodeValue);
- if(lang==='mr')applyMarathiText(root);
+ if(!root||lang!=='mr')return;
+ // Scan each supplied subtree once; save only text nodes that actually change.
+ applyMarathiText(root);
 }
 function restoreMarathiText(){
  for(const [node,original] of mrOriginalNodes){if(node.isConnected&&node.nodeValue!==original)node.nodeValue=original;}
@@ -578,12 +569,14 @@ function restoreMarathiText(){
 // whole-page work and freeze scrolling on slower devices.
 const mrObserver=new MutationObserver(records=>{
  if(lang!=='mr')return;
- for(const record of records){
-   for(const node of record.addedNodes){
-     if(node.nodeType===Node.ELEMENT_NODE)localizeMarathiSafely(node);
-     else if(node.nodeType===Node.TEXT_NODE)localizeMarathiSafely(node);
-   }
+ // Coalesce inserted nodes and skip descendants already covered by an ancestor.
+ const roots=[];
+ for(const record of records)for(const node of record.addedNodes){
+   if(node.nodeType!==Node.ELEMENT_NODE && node.nodeType!==Node.TEXT_NODE)continue;
+   if(node.nodeType===Node.ELEMENT_NODE && roots.some(root=>root.nodeType===Node.ELEMENT_NODE && root.contains(node)))continue;
+   roots.push(node);
  }
+ for(const root of roots)localizeMarathiSafely(root);
 });
 mrObserver.observe(document.body,{subtree:true,childList:true});
 // Translate the fixed arrival/departure and homepage labels, including placeholders.
