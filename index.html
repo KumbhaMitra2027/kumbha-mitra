@@ -91,7 +91,7 @@ body{background-color:#8cccf5!important;background-image:linear-gradient(rgba(22
 </style>
 </head>
 <body><main class="app">
-<header class="hero"><div class="top"><div class="brand">कुंभ मित्र | KUMBHA MITRA</div><div class="year">2027</div></div><div class="hero-kicker">✦ YOUR PERSONAL KUMBH TRAVEL ASSISTANT ✦</div><h1>कुंभ मित्र<br>Kumbha Mitra</h1><p id="tagline">Your trusted digital companion for your Kumbh journey.</p><div class="language-wrap"><span id="languageLabel">Choose your language</span><div class="langs"><button class="active" data-lang="en">English</button><button data-lang="hi">हिन्दी</button><button data-lang="mr">मराठी</button><button data-lang="gu">ગુજરાતી</button><button data-lang="kn">ಕನ್ನಡ</button><button data-lang="te">తెలుగు</button><button data-lang="ta">தமிழ்</button></div></div></header>
+<header class="hero"><div class="top"><div class="brand">कुंभ मित्र | KUMBHA MITRA</div><div class="year">2027</div></div><div class="hero-kicker">✦ YOUR PERSONAL KUMBH TRAVEL ASSISTANT ✦</div><h1>कुंभ मित्र<br>Kumbha Mitra</h1><p id="tagline">Your trusted digital companion for your Kumbh journey.</p><div class="language-wrap"><span id="languageLabel">Choose your language</span><div class="langs"><button type="button" class="active" data-lang="en" onclick="window.kumbhaSetLanguage('en')">English</button><button type="button" data-lang="hi" onclick="window.kumbhaSetLanguage('hi')">हिन्दी</button><button type="button" data-lang="mr" onclick="window.kumbhaSetLanguage('mr')">मराठी</button><button type="button" data-lang="gu" onclick="window.kumbhaSetLanguage('gu')">ગુજરાતી</button><button type="button" data-lang="kn" onclick="window.kumbhaSetLanguage('kn')">ಕನ್ನಡ</button><button type="button" data-lang="te" onclick="window.kumbhaSetLanguage('te')">తెలుగు</button><button type="button" data-lang="ta" onclick="window.kumbhaSetLanguage('ta')">தமிழ்</button></div></div></header>
 <section id="home" class="content"><div class="welcome"><div><h2 id="welcome">Welcome to Nashik</h2><p id="intro">Choose the help you need.</p></div><span class="tag">Kumbha Mitra</span></div><div class="quick-emergency"><div><strong id="quickEmergencyTitle">Need help urgently?</strong><small id="quickEmergencyDesc">Emergency assistance is one tap away.</small></div><div class="quick-actions"><a class="quick-call" href="tel:112">☎ <span id="quick112">Call 112</span></a><a class="quick-ambulance" href="tel:108">✚ <span id="quick108">Ambulance 108</span></a><a class="quick-hospitals" href="https://www.google.com/maps/search/?api=1&query=hospitals+near+me" target="_blank" rel="noopener">⌖ <span id="quickHospitals">Find hospitals</span></a></div></div><div class="panel" id="arrivalGuide"><h3>🚆 I HAVE ARRIVED</h3><p>First detect your current location, or enter it manually if location access is unavailable. Then choose what you need.</p><div class="item" style="margin-top:8px"><label for="arrivalCurrentLocation" style="display:block;font-weight:800;margin-bottom:6px">Your current location</label><input id="arrivalCurrentLocation" type="text" placeholder="Enter area, landmark or full address" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"><button type="button" class="btn" id="arrivalSubmitLocation" style="display:flex;width:100%;min-height:48px;margin-top:10px;background:#a95d28;color:#ffffff;border:2px solid #75421f;font-size:14px;font-weight:850;letter-spacing:.2px">✓ SUBMIT MANUAL LOCATION</button><button type="button" class="btn soft" id="arrivalUseGps" style="width:100%;margin-top:8px">Use my current location</button><small id="arrivalGpsStatus" style="display:block;margin-top:6px"></small></div><h3 style="margin-top:16px">What would you like to do?</h3><div class="grid" id="arrivalNeeds" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px"><button class="tile" type="button" data-arrival="destination"><span class="ico">📍</span><strong>Go somewhere</strong><small>Enter any destination, landmark or address</small></button><button class="tile" type="button" data-arrival="food"><span class="ico">🍽️</span><strong>Find food</strong><small>Restaurants and places to eat nearby</small></button><button class="tile" type="button" data-arrival="bus"><span class="ico">🚌</span><strong>Bus / shuttle</strong><small>Nearby bus stops and official Kumbh updates</small></button><button class="tile" type="button" data-arrival="taxi"><span class="ico">🚕</span><strong>Taxi / auto</strong><small>Find taxi and auto services nearby</small></button><button class="tile" type="button" data-arrival="medical"><span class="ico">🏥</span><strong>Medical help</strong><small>Hospitals and pharmacies nearby</small></button><button class="tile" type="button" data-arrival="essentials"><span class="ico">🚻</span><strong>Basic facilities</strong><small>Toilets, drinking water and essentials</small></button></div><div id="arrivalChoice" class="item hidden" style="margin-top:12px"><strong id="arrivalChoiceTitle">Choose your destination</strong><div id="arrivalChoiceControls" style="margin-top:9px"></div><div id="arrivalChoiceNote" class="notice"></div></div><div class="notice">Google Maps searches show places and suggested routes; they do not confirm Kumbh shuttle operations, fares, pickup points or road permissions. Follow current official Kumbh instructions.</div></div><div class="grid" id="tiles"></div>
 <div class="panel hidden" id="nearbyShopsPanel" style="margin-top:14px">
   <h3 id="nearbyShopsTitle">Nearby Shops &amp; Services</h3>
@@ -227,7 +227,7 @@ if(i===2){const panel=document.createElement('div');panel.className='item';panel
 <option value="Vani and Saptashrungi, Nashik district">Vani &amp; Saptashrungi</option>
 <option value="Yeola and Chandwad, Nashik district">Yeola &amp; Chandwad</option>
 </select><label for="stayType" style="display:block;font-weight:700;margin:10px 0 5px">Accommodation type</label><select id="stayType" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="budget hotels and lodges">Budget</option><option value="standard hotels">Standard hotels</option><option value="premium hotels">Premium hotels</option><option value="dormitory accommodation">Dormitories</option><option value="dharamshalas">Dharamshalas</option></select><label for="stayBudget" style="display:block;font-weight:700;margin:10px 0 5px">Budget per person / night (dormitories) or room / night (hotels)</label><select id="stayBudget" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="">Any budget</option><option value="under ₹300">Under ₹300</option><option value="₹300 to ₹500">₹300–₹500</option><option value="₹500 to ₹1,000">₹500–₹1,000</option><option value="₹1,000 to ₹2,000">₹1,000–₹2,000</option><option value="above ₹2,000">Above ₹2,000</option></select><button class="btn green" id="staySearch" type="button" style="width:100%;margin-top:12px">Search accommodation on Google Maps ↗</button><p style="font-size:12px;color:var(--muted);margin-bottom:0">Map listings and prices may be incomplete or outdated. Contact the property directly to confirm room rent, availability and booking terms. Kumbha Mitra does not currently verify or book rooms.</p>`;$('detailList').appendChild(panel);const stayTypeSelect=$('stayType');const dharamshalaOption=[...stayTypeSelect.options].find(o=>o.value==='dharamshalas');const updateStayTypes=()=>{const isNashikRoad=$('stayArea').value==='Nashik Road and Deolali, Nashik';dharamshalaOption.disabled=isNashikRoad;dharamshalaOption.textContent=isNashikRoad?'Dharamshalas (not listed for Nashik Road)':'Dharamshalas';if(isNashikRoad&&stayTypeSelect.value==='dharamshalas')stayTypeSelect.value='budget hotels and lodges'};$('stayArea').addEventListener('change',updateStayTypes);updateStayTypes();$('staySearch').onclick=()=>{const area=$('stayArea').value;const type=$('stayType').value;const budget=$('stayBudget').value;const budgetText=budget?' with prices '+budget:'';window.open(mapsSearch(type+' in '+area+budgetText),'_blank','noopener')};}window.scrollTo(0,0)}
-$('back').onclick=()=>{$('detail').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo(0,0)};document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{restoreMarathiText();lang=b.dataset.lang;render();refresh();if(lang==='mr')localizeMarathiSafely(document.body)});
+$('back').onclick=()=>{$('detail').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo(0,0)};window.kumbhaSetLanguage=function(code){if(!Object.prototype.hasOwnProperty.call(DATA,code))return;try{restoreMarathiText();lang=code;render();refresh();if(lang==='mr')localizeMarathiSafely(document.body);}catch(error){console.error('Kumbha Mitra language switch failed:',error);const status=$('languageLabel');if(status)status.textContent='भाषा बदलताना अडचण आली. कृपया पृष्ठ रिफ्रेश करा.';}};document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>window.kumbhaSetLanguage(b.dataset.lang)));
 
 const nearbyShopCategories={
  en:[['🛒','General & Kirana Stores','grocery stores and kirana shops'],['🍽️','Restaurants & Food','restaurants and food outlets'],['🥐','Bakery & Cake Shops','bakeries and cake shops'],['🍬','Sweet Shops','sweet shops and mithai stores'],['🍎','Fruit Shops','fruit shops and fruit markets'],['🧵','Tailoring Shops','tailors and tailoring shops'],['👕','Clothing & Footwear','clothing and footwear stores'],['💍','Imitation Jewellery Shops','imitation jewellery shops'],['💄','Cosmetics & Beauty Stores','cosmetics and beauty supply stores'],['💊','Medical & Pharmacies','medical stores and pharmacies'],['💧','Water & Daily Needs','packaged drinking water and daily needs stores'],['📱','Mobile Shops & Repair','mobile phone shops and repair'],['🖨️','Photocopy, Printing & Stationery','photocopy printing and stationery shops'],['🎁','Gift Shops & Souvenir Stores','gift shops and souvenir stores'],['🧺','Laundry & Dry Cleaning','laundry and dry cleaning services'],['💈','Salons & Barber Shops','salons and barber shops'],['👓','Optical Shops','optical shops and eyewear stores'],['🧳','Luggage & Travel Accessories','luggage and travel accessories shops'],['🪔','Pooja Samagri Shops','pooja samagri and puja item shops'],['💐','Flower & Garland Shops','flower shops and garland sellers']],
@@ -516,23 +516,76 @@ const MR_TEXT={
 };
 const mrOriginalAttrs=new Map();
 const mrOriginalTextAttrs=new Map();
-function applyMarathiText(root=document.body){
- if(lang!=='mr')return;
- const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
- while((n=walker.nextNode())){const raw=n.nodeValue;const trimmed=raw.trim();if(!trimmed)continue;let translated=MR_TEXT[trimmed];if(translated===undefined){translated=raw;for(const [source,target] of Object.entries(MR_TEXT).filter(([source])=>source.length>15).sort((a,b)=>b[0].length-a[0].length)){if(translated.includes(source))translated=translated.split(source).join(target);}if(translated===raw)translated=undefined;}if(translated!==undefined){const lead=raw.match(/^\s*/)?.[0]||'';const tail=raw.match(/\s*$/)?.[0]||'';n.nodeValue=lead+translated+tail;}}
- root.querySelectorAll?.('[placeholder],[title],[aria-label],input[placeholder],textarea[placeholder]').forEach(el=>{for(const attr of ['placeholder','title','aria-label']){const old=el.getAttribute(attr);if(old===null)continue;let saved=mrOriginalTextAttrs.get(el);if(!saved){saved={};mrOriginalTextAttrs.set(el,saved);}if(!(attr in saved))saved[attr]=old;const v=MR_TEXT[old];if(v)el.setAttribute(attr,v);}});
- root.querySelectorAll?.('option').forEach(el=>{const v=MR_TEXT[el.textContent.trim()];if(v)el.textContent=v});
-}
-// Keep English source text so switching away from Marathi restores the original interface.
+// Pre-sort longer phrases once. This avoids sorting the full translation dictionary
+// for every text node, which could make the page unresponsive on mobile devices.
+const MR_PHRASES=Object.entries(MR_TEXT).filter(([source])=>source.length>15).sort((a,b)=>b[0].length-a[0].length);
 const mrOriginalNodes=new Map();
+function translateMarathiNode(node){
+ if(lang!=='mr'||!node||node.nodeType!==Node.TEXT_NODE)return;
+ const raw=node.nodeValue,trimmed=raw.trim();
+ if(!trimmed)return;
+ let translated=MR_TEXT[trimmed];
+ if(translated===undefined){
+   let candidate=raw;
+   for(const [source,target] of MR_PHRASES){
+     if(candidate.includes(source))candidate=candidate.split(source).join(target);
+   }
+   if(candidate!==raw)translated=candidate;
+ }
+ if(translated!==undefined){
+   const lead=raw.match(/^\s*/)?.[0]||'';
+   const tail=raw.match(/\s*$/)?.[0]||'';
+   const next=lead+translated+tail;
+   if(next!==raw)node.nodeValue=next;
+ }
+}
+function applyMarathiText(root=document.body){
+ if(lang!=='mr'||!root)return;
+ if(root.nodeType===Node.TEXT_NODE){translateMarathiNode(root);return;}
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode()))translateMarathiNode(node);
+ if(root.querySelectorAll){
+   root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{
+     for(const attr of ['placeholder','title','aria-label']){
+       const old=el.getAttribute(attr);if(old===null)continue;
+       let saved=mrOriginalTextAttrs.get(el);if(!saved){saved={};mrOriginalTextAttrs.set(el,saved);}
+       if(!(attr in saved))saved[attr]=old;
+       const translated=MR_TEXT[old];if(translated&&translated!==old)el.setAttribute(attr,translated);
+     }
+   });
+   root.querySelectorAll('option').forEach(el=>{
+     const old=el.textContent.trim(),translated=MR_TEXT[old];
+     if(translated&&translated!==old)el.textContent=translated;
+   });
+ }
+}
 function localizeMarathiSafely(root=document.body){
- const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
- while((n=walker.nextNode())){if(!mrOriginalNodes.has(n))mrOriginalNodes.set(n,n.nodeValue);}
+ if(!root)return;
+ if(root.nodeType===Node.TEXT_NODE){
+   if(!mrOriginalNodes.has(root))mrOriginalNodes.set(root,root.nodeValue);
+   translateMarathiNode(root);return;
+ }
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode()))if(!mrOriginalNodes.has(node))mrOriginalNodes.set(node,node.nodeValue);
  if(lang==='mr')applyMarathiText(root);
 }
-function restoreMarathiText(){for(const [node,original] of mrOriginalNodes){if(node.isConnected)node.nodeValue=original;}for(const [el,attrs] of mrOriginalTextAttrs){if(el.isConnected)for(const [attr,value] of Object.entries(attrs)){if(value===null)el.removeAttribute(attr);else el.setAttribute(attr,value);}}}
-const mrObserver=new MutationObserver(records=>{if(lang!=='mr')return;for(const r of records){if(r.type==='childList'){r.addedNodes.forEach(node=>{if(node.nodeType===Node.ELEMENT_NODE)localizeMarathiSafely(node);else if(node.nodeType===Node.TEXT_NODE){if(!mrOriginalNodes.has(node))mrOriginalNodes.set(node,node.nodeValue);applyMarathiText(node.parentElement||document.body);}})}else if(r.type==='characterData'){if(!mrOriginalNodes.has(r.target))mrOriginalNodes.set(r.target,r.target.nodeValue);applyMarathiText(r.target.parentElement||document.body);}}});
-mrObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+function restoreMarathiText(){
+ for(const [node,original] of mrOriginalNodes){if(node.isConnected&&node.nodeValue!==original)node.nodeValue=original;}
+ for(const [el,attrs] of mrOriginalTextAttrs){if(el.isConnected)for(const [attr,value] of Object.entries(attrs)){if(value===null)el.removeAttribute(attr);else if(el.getAttribute(attr)!==value)el.setAttribute(attr,value);}}
+}
+// Watch only newly inserted content. Do not observe characterData: our own
+// translations change text nodes, and observing those changes can cause repeated
+// whole-page work and freeze scrolling on slower devices.
+const mrObserver=new MutationObserver(records=>{
+ if(lang!=='mr')return;
+ for(const record of records){
+   for(const node of record.addedNodes){
+     if(node.nodeType===Node.ELEMENT_NODE)localizeMarathiSafely(node);
+     else if(node.nodeType===Node.TEXT_NODE)localizeMarathiSafely(node);
+   }
+ }
+});
+mrObserver.observe(document.body,{subtree:true,childList:true});
 // Translate the fixed arrival/departure and homepage labels, including placeholders.
 
 render();refresh();
