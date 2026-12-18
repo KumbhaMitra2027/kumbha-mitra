@@ -92,7 +92,7 @@ body{background-color:#8cccf5!important;background-image:linear-gradient(rgba(22
 </head>
 <body><main class="app">
 <header class="hero"><div class="top"><div class="brand">कुंभ मित्र | KUMBHA MITRA</div><div class="year">2027</div></div><div class="hero-kicker">✦ YOUR PERSONAL KUMBH TRAVEL ASSISTANT ✦</div><h1>कुंभ मित्र<br>Kumbha Mitra</h1><p id="tagline">Your trusted digital companion for your Kumbh journey.</p><div class="language-wrap"><span id="languageLabel">Choose your language</span><div class="langs"><button type="button" class="active" data-lang="en" onclick="window.kumbhaSetLanguage('en')">English</button><button type="button" data-lang="hi" onclick="window.kumbhaSetLanguage('hi')">हिन्दी</button><button type="button" data-lang="mr" onclick="window.kumbhaSetLanguage('mr')">मराठी</button><button type="button" data-lang="gu" onclick="window.kumbhaSetLanguage('gu')">ગુજરાતી</button><button type="button" data-lang="kn" onclick="window.kumbhaSetLanguage('kn')">ಕನ್ನಡ</button><button type="button" data-lang="te" onclick="window.kumbhaSetLanguage('te')">తెలుగు</button><button type="button" data-lang="ta" onclick="window.kumbhaSetLanguage('ta')">தமிழ்</button></div></div></header>
-<section id="home" class="content"><div class="welcome"><div><h2 id="welcome">Welcome to Nashik</h2><p id="intro">Choose the help you need.</p></div><span class="tag">Kumbha Mitra</span></div><div class="quick-emergency"><div><strong id="quickEmergencyTitle">Need help urgently?</strong><small id="quickEmergencyDesc">Emergency assistance is one tap away.</small></div><div class="quick-actions"><a class="quick-call" href="tel:112">☎ <span id="quick112">Call 112</span></a><a class="quick-ambulance" href="tel:108">✚ <span id="quick108">Ambulance 108</span></a><a class="quick-hospitals" href="https://www.google.com/maps/search/?api=1&query=hospitals+near+me" target="_blank" rel="noopener">⌖ <span id="quickHospitals">Find hospitals</span></a></div></div><div class="panel" id="arrivalGuide"><h3>🚆 I HAVE ARRIVED</h3><p>First detect your current location, or enter it manually if location access is unavailable. Then choose what you need.</p><div class="item" style="margin-top:8px"><label for="arrivalCurrentLocation" style="display:block;font-weight:800;margin-bottom:6px">Your current location</label><input id="arrivalCurrentLocation" type="text" placeholder="Enter area, landmark or full address" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"><button type="button" class="btn" id="arrivalSubmitLocation" style="display:flex;width:100%;min-height:48px;margin-top:10px;background:#a95d28;color:#ffffff;border:2px solid #75421f;font-size:14px;font-weight:850;letter-spacing:.2px">✓ SUBMIT MANUAL LOCATION</button><button type="button" class="btn soft" id="arrivalUseGps" style="width:100%;margin-top:8px">Use my current location</button><small id="arrivalGpsStatus" style="display:block;margin-top:6px"></small></div><h3 style="margin-top:16px">What would you like to do?</h3><div class="grid" id="arrivalNeeds" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px"><button class="tile" type="button" data-arrival="destination"><span class="ico">📍</span><strong>Go somewhere</strong><small>Enter any destination, landmark or address</small></button><button class="tile" type="button" data-arrival="food"><span class="ico">🍽️</span><strong>Find food</strong><small>Restaurants and places to eat nearby</small></button><button class="tile" type="button" data-arrival="bus"><span class="ico">🚌</span><strong>Bus / shuttle</strong><small>Nearby bus stops and official Kumbh updates</small></button><button class="tile" type="button" data-arrival="taxi"><span class="ico">🚕</span><strong>Taxi / auto</strong><small>Find taxi and auto services nearby</small></button><button class="tile" type="button" data-arrival="medical"><span class="ico">🏥</span><strong>Medical help</strong><small>Hospitals and pharmacies nearby</small></button><button class="tile" type="button" data-arrival="essentials"><span class="ico">🚻</span><strong>Basic facilities</strong><small>Toilets, drinking water and essentials</small></button></div><div id="arrivalChoice" class="item hidden" style="margin-top:12px"><strong id="arrivalChoiceTitle">Choose your destination</strong><div id="arrivalChoiceControls" style="margin-top:9px"></div><div id="arrivalChoiceNote" class="notice"></div></div><div class="notice">Google Maps searches show places and suggested routes; they do not confirm Kumbh shuttle operations, fares, pickup points or road permissions. Follow current official Kumbh instructions.</div></div><div class="grid" id="tiles"></div>
+<section id="home" class="content"><div class="welcome"><div><h2 id="welcome">Welcome to Nashik</h2><p id="intro">Choose the help you need.</p></div><span class="tag">Kumbha Mitra</span></div><div class="quick-emergency"><div><strong id="quickEmergencyTitle">Need help urgently?</strong><small id="quickEmergencyDesc">Emergency assistance is one tap away.</small></div><div class="quick-actions"><a class="quick-call" href="tel:112">☎ <span id="quick112">Call 112</span></a><a class="quick-ambulance" href="tel:108">✚ <span id="quick108">Ambulance 108</span></a><a class="quick-hospitals" href="https://www.google.com/maps/search/?api=1&query=hospitals+near+me" target="_blank" rel="noopener">⌖ <span id="quickHospitals">Find hospitals</span></a></div></div><div class="panel" id="arrivalGuide"><h3>🚆 I HAVE ARRIVED</h3><p>First detect your current location, or enter it manually if location access is unavailable. Then choose what you need.</p><div class="item" style="margin-top:8px"><label for="arrivalCurrentLocation" style="display:block;font-weight:800;margin-bottom:6px">Your current location</label><input id="arrivalCurrentLocation" type="text" placeholder="Enter area, landmark or full address" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"><button type="button" class="btn" id="arrivalSubmitLocation" style="display:flex;width:100%;min-height:48px;margin-top:10px;background:#a95d28;color:#ffffff;border:2px solid #75421f;font-size:14px;font-weight:850;letter-spacing:.2px">✓ SUBMIT MANUAL LOCATION</button><button type="button" class="btn soft" id="arrivalUseGps" style="width:100%;margin-top:8px">Use my current location</button><small id="arrivalGpsStatus" style="display:block;margin-top:6px"></small></div><h3 style="margin-top:16px">What would you like to do?</h3><div class="grid" id="arrivalNeeds" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px"><button class="tile" type="button" data-arrival="destination"><span class="ico">📍</span><strong>Go somewhere</strong><small>Enter any destination, landmark or address</small></button><button class="tile" type="button" data-arrival="food"><span class="ico">🍽️</span><strong>Find food</strong><small>Restaurants and places to eat nearby</small></button><button class="tile" type="button" data-arrival="bus"><span class="ico">🚌</span><strong>Bus / shuttle</strong><small>Nearby bus stops and official Kumbh updates</small></button><button class="tile" type="button" data-arrival="taxi"><span class="ico">🚕</span><strong>Taxi / auto</strong><small>Find taxi and auto services nearby</small></button><button class="tile" type="button" data-arrival="essentials"><span class="ico">🚻</span><strong>Basic facilities</strong><small>Toilets, drinking water and essentials</small></button></div><div id="arrivalChoice" class="item hidden" style="margin-top:12px"><strong id="arrivalChoiceTitle">Choose your destination</strong><div id="arrivalChoiceControls" style="margin-top:9px"></div><div id="arrivalChoiceNote" class="notice"></div></div><div class="notice">Google Maps searches show places and suggested routes; they do not confirm Kumbh shuttle operations, fares, pickup points or road permissions. Follow current official Kumbh instructions.</div></div><div class="grid" id="tiles"></div>
 <div class="panel hidden" id="nearbyShopsPanel" style="margin-top:14px">
   <h3 id="nearbyShopsTitle">Nearby Shops &amp; Services</h3>
   <p id="nearbyShopsDesc">Choose one of 20 business categories to search Google Maps near your confirmed location. Search target: 2 km.</p>
@@ -368,7 +368,7 @@ function locationForRoute(inputId){
   const typed=$(inputId)?.value.trim()||'';
   return manuallyEditedLocation[inputId]?typed:(detectedCoords[inputId]||typed);
 }
-function getCurrentLocationValue(inputId,statusId,callback,forceGps=false){
+function getCurrentLocationValue(inputId,statusId,callback,forceGps=false,onError=null){
   const input=$(inputId), status=$(statusId);
   const typed=input?.value.trim();
   if(forceGps) manuallyEditedLocation[inputId]=false;
@@ -377,7 +377,9 @@ function getCurrentLocationValue(inputId,statusId,callback,forceGps=false){
     return;
   }
   if(!navigator.geolocation){
-    if(status) status.textContent='This browser does not provide location access. Please enter your address manually.';
+    const message='This browser does not provide location access. Please enter your starting address manually.';
+    if(status) status.textContent=message;
+    if(typeof onError==='function') onError({code:0,message});
     return;
   }
   // Once a fresh GPS request starts, GPS becomes the selected source again.
@@ -428,7 +430,9 @@ function getCurrentLocationValue(inputId,statusId,callback,forceGps=false){
       2:'Windows or Chrome could not determine your location. Check Windows Location Services and try again.',
       3:'The location request timed out. Please try again or enter your address manually.'
     };
-    if(status) status.textContent=messages[err.code]||'Unable to obtain your location. Please enter your address manually.';
+    const message=messages[err.code]||'Unable to obtain your location. Please enter your address manually.';
+    if(status) status.textContent=message;
+    if(typeof onError==='function') onError({code:err.code,message});
   },{enableHighAccuracy:true,timeout:25000,maximumAge:0});
 }
 function bindGps(buttonId,inputId,statusId){$(buttonId)?.addEventListener('click',()=>getCurrentLocationValue(inputId,statusId,()=>{},true))}
@@ -454,11 +458,41 @@ leaveDestinationButton?.addEventListener('click',()=>{
   if(!dest){if(status)status.textContent='Please enter your destination first.';leaveDestinationInput?.focus();return;}
   leaveDestinationButton.classList.add('green');
   leaveDestinationButton.style.background='var(--green)';
-  const mapTab=reserveMapsTab();
   const origin=locationForRoute('leaveFrom')||$('leaveFrom')?.value.trim()||'';
-  const openFor=from=>navigateReservedMapsTab(mapTab,routeUrl(from,dest,'driving'),status);
-  if(origin){openFor(origin);}
-  else{getCurrentLocationValue('leaveFrom','leaveGpsStatus',openFor);}
+  const showFallback=(url,message)=>{
+    if(!status)return;
+    status.replaceChildren();
+    const note=document.createElement('span');
+    note.textContent=message+' ';
+    const link=document.createElement('a');
+    link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+    link.textContent='Open Google Maps directions ↗';
+    link.style.cssText='font-weight:800;text-decoration:underline';
+    status.append(note,link);
+  };
+  if(origin){
+    const url=routeUrl(origin,dest,'driving');
+    let opened=null;
+    try{opened=window.open(url,'_blank');}catch(e){}
+    if(opened){if(status)status.textContent='Google Maps directions opened in a new tab.';}
+    else{showFallback(url,'Your browser blocked the new tab.');}
+    return;
+  }
+  // Reserve a tab synchronously during the click, before requesting GPS.
+  const mapTab=reserveMapsTab();
+  if(status)status.textContent='Getting your current location to prepare directions…';
+  getCurrentLocationValue('leaveFrom','leaveGpsStatus',from=>{
+    const url=routeUrl(from,dest,'driving');
+    if(mapTab&&!mapTab.closed){
+      try{mapTab.location.replace(url);if(status)status.textContent='Google Maps directions are opening.';return;}catch(e){}
+    }
+    showFallback(url,'Your browser did not open Google Maps automatically.');
+  },true,err=>{
+    // Do not leave an empty reserved tab behind when GPS is denied or unavailable.
+    try{if(mapTab&&!mapTab.closed)mapTab.close();}catch(e){}
+    const searchUrl=mapsSearch(dest);
+    showFallback(searchUrl,'Could not get your starting location. Enter it manually in I WANT TO LEAVE, or search for the destination:');
+  });
 });
 function setOriginExtra(selectId,extraId,inputId,statusId){const sel=$(selectId),extra=$(extraId);if(!sel||!extra)return;const update=()=>{const needs=sel.value==='CURRENT_LOCATION'||sel.value.toLowerCase().includes('other');extra.classList.toggle('hidden',!needs);if(!needs){if($(inputId))$(inputId).value='';delete detectedCoords[inputId];if($(statusId))$(statusId).textContent=''}};sel.addEventListener('change',update);update()}
 function nearby(q){const result=$('nearResult');result.textContent='Getting your location… Please wait.';const showLink=(url,label)=>{result.innerHTML='✓ Search is ready. <a href="'+url+'" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:9px;padding:12px;background:#167044;color:#fff;border-radius:10px;text-align:center;text-decoration:none;font-weight:850">'+label+' ↗</a>'};if(!navigator.geolocation){showLink(mapsSearch(q+' near Nashik'),'OPEN '+q.toUpperCase()+' IN GOOGLE MAPS');return}navigator.geolocation.getCurrentPosition(p=>showLink(mapsSearch(q+' near '+p.coords.latitude+','+p.coords.longitude),'OPEN '+q.toUpperCase()+' IN GOOGLE MAPS'),e=>{const msg={1:'Location permission was denied. Please allow location access in your browser settings.',2:'Your location could not be determined. Check that device location services are turned on.',3:'Location request timed out. Please try again.'};result.textContent=(msg[e.code]||'Unable to get your location.')+' You can still search near Nashik: ';const a=document.createElement('a');a.href=mapsSearch(q+' near Nashik');a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open '+q+' near Nashik in Google Maps';a.style.color='#167044';a.style.fontWeight='800';result.appendChild(a)},{timeout:15000,maximumAge:60000})}
