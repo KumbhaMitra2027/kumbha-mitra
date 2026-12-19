@@ -91,7 +91,7 @@ body{background-color:#8cccf5!important;background-image:linear-gradient(rgba(22
 </style>
 </head>
 <body><main class="app">
-<header class="hero"><div class="top"><div class="brand">कुंभ मित्र | KUMBHA MITRA</div><div class="year">2027</div></div><div class="hero-kicker">✦ YOUR PERSONAL KUMBH TRAVEL ASSISTANT ✦</div><h1>कुंभ मित्र<br>Kumbha Mitra</h1><p id="tagline">Your trusted digital companion for your Kumbh journey.</p><div class="language-wrap"><span id="languageLabel">Choose your language</span><div class="langs"><button type="button" class="active" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="mr">मराठी</button><button type="button" data-lang="gu">ગુજરાતી</button><button type="button" data-lang="kn">ಕನ್ನಡ</button><button type="button" data-lang="te">తెలుగు</button><button type="button" data-lang="ta">தமிழ்</button></div></div></header>
+<header class="hero"><div class="top"><div class="brand">कुंभ मित्र | KUMBHA MITRA</div><div class="year">2027</div></div><div class="hero-kicker">✦ YOUR PERSONAL KUMBH TRAVEL ASSISTANT ✦</div><h1>कुंभ मित्र<br>Kumbha Mitra</h1><p id="tagline">Your trusted digital companion for your Kumbh journey.</p><div class="language-wrap"><span id="languageLabel">Choose your language</span><div class="langs"><button type="button" class="active" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="mr">मराठी</button><button type="button" data-lang="gu">ગુજરાતી</button><button type="button" data-lang="kn">ಕನ್ನಡ</button><button type="button" data-lang="te">తెలుగు</button><button type="button" data-lang="bho">भोजपुरी</button><button type="button" data-lang="mai">मैथिली</button><button type="button" data-lang="ta">தமிழ்</button></div></div></header>
 <section id="home" class="content"><div class="welcome"><div><h2 id="welcome">Welcome to Nashik</h2><p id="intro">Choose the help you need.</p></div><span class="tag">Kumbha Mitra</span></div><div class="quick-emergency"><div><strong id="quickEmergencyTitle">Need help urgently?</strong><small id="quickEmergencyDesc">Emergency assistance is one tap away.</small></div><div class="quick-actions"><a class="quick-call" href="tel:112">☎ <span id="quick112">Call 112</span></a><a class="quick-ambulance" href="tel:108">✚ <span id="quick108">Ambulance 108</span></a><a class="quick-hospitals" href="https://www.google.com/maps/search/?api=1&query=hospitals+near+me" target="_blank" rel="noopener">⌖ <span id="quickHospitals">Find hospitals</span></a></div></div><div class="panel" id="arrivalGuide"><h3>🚆 I HAVE ARRIVED</h3><p>First detect your current location, or enter it manually if location access is unavailable. Then choose what you need.</p><div class="item" style="margin-top:8px"><label for="arrivalCurrentLocation" style="display:block;font-weight:800;margin-bottom:6px">Your current location</label><input id="arrivalCurrentLocation" type="text" placeholder="Enter area, landmark or full address" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"><button type="button" class="btn" id="arrivalSubmitLocation" style="display:flex;width:100%;min-height:48px;margin-top:10px;background:#a95d28;color:#ffffff;border:2px solid #75421f;font-size:14px;font-weight:850;letter-spacing:.2px">✓ SUBMIT MANUAL LOCATION</button><button type="button" class="btn soft" id="arrivalUseGps" style="width:100%;margin-top:8px">Use my current location</button><small id="arrivalGpsStatus" style="display:block;margin-top:6px"></small></div><h3 style="margin-top:16px">What would you like to do?</h3><div class="grid" id="arrivalNeeds" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px"><button class="tile" type="button" data-arrival="destination"><span class="ico">📍</span><strong>Go somewhere</strong><small>Enter any destination, landmark or address</small></button><button class="tile" type="button" data-arrival="food"><span class="ico">🍽️</span><strong>Find food</strong><small>Restaurants and places to eat nearby</small></button><button class="tile" type="button" data-arrival="bus"><span class="ico">🚌</span><strong>Bus / shuttle</strong><small>Nearby bus stops and official Kumbh updates</small></button><button class="tile" type="button" data-arrival="taxi"><span class="ico">🚕</span><strong>Taxi / auto</strong><small>Find taxi and auto services nearby</small></button><button class="tile" type="button" data-arrival="essentials"><span class="ico">🚻</span><strong>Basic facilities</strong><small>Toilets, drinking water and essentials</small></button><button class="tile" type="button" data-arrival="medical"><span class="ico">🏥</span><strong>Medical help</strong><small>Hospitals and pharmacies nearby</small></button></div><div id="arrivalChoice" class="item hidden" style="margin-top:12px"><strong id="arrivalChoiceTitle">Choose your destination</strong><div id="arrivalChoiceControls" style="margin-top:9px"></div><div id="arrivalChoiceNote" class="notice"></div></div><div class="notice">Google Maps searches show places and suggested routes; they do not confirm Kumbh shuttle operations, fares, pickup points or road permissions. Follow current official Kumbh instructions.</div></div><div class="grid" id="tiles"></div>
 <div class="panel hidden" id="nearbyShopsPanel" style="margin-top:14px">
   <h3 id="nearbyShopsTitle">Nearby Shops &amp; Services</h3>
@@ -145,6 +145,87 @@ const DATA={
  ta:{tag:'உங்கள் கும்பப் பயணத்தின் நம்பகமான டிஜிட்டல் துணை.',welcome:'கும்ப மித்ராவிற்கு வரவேற்கிறோம்',intro:'உங்களுக்குத் தேவையான உதவியைத் தேர்ந்தெடுக்கவும்.',languageLabel:'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்',quickEmergencyTitle:'அவசர உதவி தேவையா?',quickEmergencyDesc:'அவசர உதவி ஒரே தொடுதலில் கிடைக்கும்.',quick112:'112-ஐ அழைக்கவும்',quick108:'ஆம்புலன்ஸ் 108',quickHospitals:'மருத்துவமனைகளைக் கண்டறியவும்',near:'அருகிலுள்ள வசதிகளைக் கண்டறியவும்',nearDesc:'ஒரு வசதியைத் தேர்ந்தெடுக்கவும். Google Maps உங்கள் தற்போதைய இடத்திற்கு அருகில் தேடும்.',hotel:'எனது ஹோட்டலுக்குத் திரும்பிச் செல்லவும்',hotelDesc:'இந்தச் சாதனத்தில் உங்கள் ஹோட்டல் பெயர் அல்லது முகவரியைச் சேமிக்கவும்.',hotelPlaceholder:'ஹோட்டல் பெயர் அல்லது முழு முகவரியை உள்ளிடவும்',hotelHelp:'ஹோட்டலின் சரியான பெயர் மற்றும் பகுதியை உள்ளிட்டு சேமிக்கவும். Google Maps இணைப்பையும் ஒட்டலாம்.',hotelSearch:'தேடுக',save:'எனது ஹோட்டலைச் சேமிக்கவும்',directions:'எனது ஹோட்டலுக்குத் திரும்பிச் செல்லவும்',clear:'சேமித்த ஹோட்டலை அகற்றவும்',share:'எனது இருப்பிடத்தை குடும்பத்தினருடன் பகிரவும்',shareDesc:'உங்கள் தற்போதைய இருப்பிடத்தின் Google Maps இணைப்பைப் பகிரவும். உலாவி முதலில் அனுமதி கேட்கும்.',official:'அதிகாரப்பூர்வ கும்ப் தகவல்',officialDesc:'நீராடும் தேதிகள், வசதிகள், போக்குவரத்துக் கட்டுப்பாடுகள் மற்றும் ஷட்டில் வழிகளுக்கு மகாராஷ்டிரா கும்ப் அதிகாரப்பூர்வ இணையதளத்தைப் பார்க்கவும்.',em:'அவசர உதவி',emDesc:'இந்தியாவில் அவசரநிலைக்கு 112-ஐயும் ஆம்புலன்ஸுக்கு 108-ஐயும் அழைக்கவும். காவல்துறையின் அறிவுறுத்தல்களைப் பின்பற்றவும்.',back:'பின்செல்',services:[['🚆','வருகை மற்றும் புறப்பாடு','ரயில் நிலையங்கள், பேருந்து நிலையங்கள் மற்றும் விமான நிலையம்'],['🛕','புனிதத் தலங்கள்','கோயில்கள், படித்துறைகள் மற்றும் புனித இடங்கள்'],['🛏️','தங்குமிடம்','ஹோட்டல்கள் மற்றும் தர்மசாலைகளைத் தேடுங்கள்'],['🍽️','உணவு மற்றும் அத்தியாவசியங்கள்','உணவு, கழிப்பறைகள், குடிநீர் மற்றும் மருந்தகங்கள்'],['🚌','உள்ளூர் போக்குவரத்து','பேருந்து, டாக்ஸி மற்றும் போக்குவரத்தைத் தேடுங்கள்'],['🛡️','பாதுகாப்பு மற்றும் அதிகாரப்பூர்வ உதவி','அதிகாரப்பூர்வ அறிவிப்புகள் மற்றும் அவசர உதவி'],['🗺️','வரைபடங்கள் மற்றும் வழிகள்','இடங்களைத் தேடி வழியைப் பெறுங்கள்']]}
 
 };
+
+// Bhojpuri and Maithili are separate language options with independent wording.
+DATA.bho={
+ ...DATA.en,
+ tag:'रउआ के कुंभ यात्रा के भरोसेमंद डिजिटल साथी।',
+ welcome:'कुंभ मित्र में रउआ के स्वागत बा',
+ intro:'रउआ के जे मदद चाहीं, ऊ चुनीं।',
+ languageLabel:'अपन भाषा चुनीं',
+ quickEmergencyTitle:'का तुरंते मदद चाहीं?',
+ quickEmergencyDesc:'आपातकालीन मदद बस एक टैप दूर बा।',
+ quick112:'112 पर फोन करीं',quick108:'एम्बुलेंस 108',quickHospitals:'अस्पताल खोजीं',
+ near:'हमरा लगे के सुविधा खोजीं',nearDesc:'सुविधा चुनीं। Google Maps रउआ के मौजूदा जगह के आसपास खोजी।',
+ hotel:'हमरा होटल वापस ले चलीं',hotelDesc:'अपना होटल के नाम भा पूरा पता एह डिवाइस पर सेव करीं।',
+ hotelPlaceholder:'होटल के नाम भा पूरा पता लिखीं',
+ hotelHelp:'होटल के सही नाम आ इलाका लिख के सेव करीं। चाहीं त Google Maps के साझा लिंक भी डाल सकत बानी।',
+ hotelSearch:'खोजीं',save:'हमार होटल सेव करीं',directions:'हमरा होटल वापस ले चलीं',clear:'सेव कइल होटल हटाईं',
+ share:'अपना परिवार के साथ लोकेशन साझा करीं',shareDesc:'अपना मौजूदा जगह के Google Maps लिंक साझा करीं। ब्राउजर पहिले अनुमति माँगी।',
+ official:'कुंभ के आधिकारिक जानकारी',
+ officialDesc:'स्नान के तारीख, सरकारी सुविधा, ट्रैफिक रोक, शटल रास्ता आ सूचना खातिर महाराष्ट्र कुंभ प्राधिकरण के वेबसाइट देखीं।',
+ em:'आपातकालीन सहायता',emDesc:'भारत में आपात स्थिति में 112 पर फोन करीं। एम्बुलेंस खातिर 108 पर फोन करीं। पुलिस के निर्देश मानीं।',
+ back:'पीछे',
+ services:[
+ ['🚆','आवे-जाए के रास्ता','रेलवे स्टेशन, बस अड्डा आ हवाई अड्डा'],
+ ['🛕','तीर्थ जगह','मंदिर, घाट आ पवित्र जगह'],
+ ['🛏️','रहे के इंतजाम','होटल आ धर्मशाला खोजीं'],
+ ['🍽️','खाना आ जरूरी चीज','खाना, शौचालय, पानी आ दवाई'],
+ ['🚌','स्थानीय सवारी','बस, टैक्सी आ सवारी खोजीं'],
+ ['🛡️','सुरक्षा आ सरकारी मदद','सरकारी सूचना आ आपातकालीन सहायता'],
+ ['🗺️','नक्शा आ रास्ता','जगह खोजीं आ रास्ता देखीं']],
+ nearItems:[['🏥','अस्पताल'],['🚻','सार्वजनिक शौचालय'],['💧','पीए के पानी'],['🍽️','रेस्टोरेंट'],['💊','दवाई के दुकान'],['🚌','बस स्टॉप']],
+ sections:[
+ ['आवे-जाए के रास्ता','मुख्य आवे-जाए के जगह से शुरुआत करीं। मेला के समय खाली ताजा सरकारी रास्ता आ तय शटल भा पार्किंग के इंतजाम इस्तेमाल करीं।',DATA.en.sections[0][2]],
+ ['तीर्थ जगह','ई प्रसिद्ध तीर्थ जगह बाड़ी स। कुंभ के समय प्रवेश, स्नान के अनुमति आ पैदल रास्ता बदल सकेला; सरकारी निर्देश मानीं।',DATA.en.sections[1][2]],
+ ['रहे के इंतजाम','होटल भा धर्मशाला खोजे खातिर नीचे इलाका आ रहे के प्रकार चुनीं। किराया, उपलब्धता आ बुकिंग के शर्त सीधे पूछीं।',[]],
+ ['खाना आ जरूरी चीज','आसपास के विकल्प खोजीं। सार्वजनिक शौचालय आ पीए के पानी खातिर सरकारी कुंभ सुविधा सूची देखीं।',DATA.en.sections[3][2]],
+ ['इलाज के मदद','आपात स्थिति में 112 भा एम्बुलेंस खातिर 108 पर फोन करीं। कुंभ के अस्थायी मेडिकल कैंप खातिर सरकारी ताजा सूचना देखीं।',DATA.en.sections[4][2]],
+ ['स्थानीय सवारी','सवारी के विकल्प खोजीं, बाकिर तय पिकअप जगह आ रास्ता बदलाव के सरकारी सूचना से पक्का करीं।',DATA.en.sections[5][2]],
+ ['सुरक्षा आ सरकारी मदद','भीड़, स्नान, ट्रैफिक आ सार्वजनिक सुविधा के जानकारी खातिर सरकारी सूचना देखीं। आपात नंबर: 112, एम्बुलेंस 108, आग 101।',DATA.en.sections[6][2]],
+ ['नक्शा आ रास्ता','Google Maps में जगह खोजीं। मुख्य स्नान के दिन सरकारी पैदल रास्ता, ट्रैफिक बदलाव आ शटल निर्देश के प्राथमिकता दीं।',DATA.en.sections[7][2]]
+ ]
+};
+DATA.mai={
+ ...DATA.en,
+ tag:'अहाँक कुंभ यात्राक भरोसेमंद डिजिटल साथी।',
+ welcome:'कुंभ मित्र में अहाँक स्वागत अछि',
+ intro:'अहाँकेँ जे सहायता चाही, से चुनू।',
+ languageLabel:'अपन भाषा चुनू',
+ quickEmergencyTitle:'की तुरन्त सहायता चाही?',
+ quickEmergencyDesc:'आपातकालीन सहायता एक टैप पर उपलब्ध अछि।',
+ quick112:'112 पर फोन करू',quick108:'एम्बुलेंस 108',quickHospitals:'अस्पताल खोजू',
+ near:'हमरा लगक सुविधा खोजू',nearDesc:'सुविधा चुनू। Google Maps अहाँक वर्तमान स्थानक आसपास खोजत।',
+ hotel:'हमरा होटल वापस लए चलू',hotelDesc:'अपन होटल केर नाम वा पूरा पता एहि डिवाइस पर सुरक्षित करू।',
+ hotelPlaceholder:'होटल केर नाम वा पूरा पता लिखू',
+ hotelHelp:'होटल केर सही नाम आ क्षेत्र लिखि सुरक्षित करू। चाही तँ Google Maps साझा लिंक सेहो दे सकैत छी।',
+ hotelSearch:'खोजू',save:'हमर होटल सुरक्षित करू',directions:'हमरा होटल वापस लए चलू',clear:'सुरक्षित होटल हटाउ',
+ share:'परिवारक संग स्थान साझा करू',shareDesc:'अपन वर्तमान स्थानक Google Maps लिंक साझा करू। ब्राउजर पहिने अनुमति माँगत।',
+ official:'कुंभक आधिकारिक जानकारी',
+ officialDesc:'स्नानक तिथि, सरकारी सुविधा, यातायात प्रतिबंध, शटल मार्ग आ सूचनाक लेल महाराष्ट्र कुंभ प्राधिकरणक वेबसाइट देखू।',
+ em:'आपातकालीन सहायता',emDesc:'भारतमे आपात स्थिति लेल 112 पर फोन करू। एम्बुलेंस लेल 108 पर फोन करू। पुलिसक निर्देश मानू।',
+ back:'पाछाँ',
+ services:[
+ ['🚆','आगमन आ प्रस्थान','रेलवे स्टेशन, बस अड्डा आ हवाई अड्डा'],
+ ['🛕','तीर्थ स्थल','मंदिर, घाट आ पवित्र स्थान'],
+ ['🛏️','रहबाक व्यवस्था','होटल आ धर्मशाला खोजू'],
+ ['🍽️','भोजन आ जरूरी सामान','भोजन, शौचालय, पानि आ दवाई'],
+ ['🚌','स्थानीय यातायात','बस, टैक्सी आ यातायात खोजू'],
+ ['🛡️','सुरक्षा आ सरकारी सहायता','सरकारी सूचना आ आपातकालीन सहायता'],
+ ['🗺️','नक्शा आ रास्ता','स्थान खोजू आ दिशा देखू']],
+ nearItems:[['🏥','अस्पताल'],['🚻','सार्वजनिक शौचालय'],['💧','पीबाक पानि'],['🍽️','रेस्टोरेंट'],['💊','दवाईक दुकान'],['🚌','बस पड़ाव']],
+ sections:[
+ ['आगमन आ प्रस्थान','मुख्य आगमन स्थलसभसँ शुरुआत करू। मेलाक समय केवल ताजा सरकारी मार्ग आ निर्धारित शटल वा पार्किंग व्यवस्था उपयोग करू।',DATA.en.sections[0][2]],
+ ['तीर्थ स्थल','ई प्रसिद्ध तीर्थ स्थल अछि। कुंभक समय प्रवेश, स्नानक अनुमति आ पैदल मार्ग बदलि सकैत अछि; सरकारी निर्देश मानू।',DATA.en.sections[1][2]],
+ ['रहबाक व्यवस्था','होटल वा धर्मशाला खोजबाक लेल नीचाँ क्षेत्र आ रहबाक प्रकार चुनू। किराया, उपलब्धता आ बुकिंगक शर्त सीधा पूछू।',[]],
+ ['भोजन आ जरूरी सामान','आसपासक विकल्प खोजू। सार्वजनिक शौचालय आ पीबाक पानिक लेल सरकारी कुंभ सुविधा सूची देखू।',DATA.en.sections[3][2]],
+ ['चिकित्सा सहायता','आपात स्थिति मे 112 वा एम्बुलेंस लेल 108 पर फोन करू। अस्थायी कुंभ चिकित्सा शिविर लेल सरकारी ताजा सूचना देखू।',DATA.en.sections[4][2]],
+ ['स्थानीय यातायात','यातायातक विकल्प खोजू, मुदा निर्धारित पिकअप स्थान आ मार्ग बदलाव सरकारी सूचनासँ पक्का करू।',DATA.en.sections[5][2]],
+ ['सुरक्षा आ सरकारी सहायता','भीड़, स्नान, यातायात आ सार्वजनिक सुविधाक लेल सरकारी सूचना देखू। आपात नंबर: 112, एम्बुलेंस 108, आगि 101।',DATA.en.sections[6][2]],
+ ['नक्शा आ दिशा','Google Maps मे स्थान खोजू। मुख्य स्नानक दिन सरकारी पैदल मार्ग, यातायात बदलाव आ शटल निर्देशकेँ प्राथमिकता दिअ।',DATA.en.sections[7][2]]
+ ]
+};
+
 // Complete regional-language labels for nearby facilities and section guidance.
 const EXTRA={
  gu:{nearItems:[['🏥','હૉસ્પિટલો'],['🚻','જાહેર શૌચાલયો'],['💧','પીવાનું પાણી'],['🍽️','રેસ્ટોરન્ટ'],['💊','ફાર્મસીઓ'],['🚌','બસ સ્ટોપ']],sectionDesc:[
@@ -250,6 +331,7 @@ window.kumbhaSetLanguage=function(code){
   // Restore the original English source text before applying the next language.
   [restoreMarathiText,restoreHindiText,restoreGujaratiText,restoreKannadaText,restoreTeluguText,restoreTamilText].forEach(fn=>{try{fn();}catch(error){console.warn('Language restore step skipped:',error);}});
   lang=code;
+  document.documentElement.lang=code;
   render();
   refresh();
   if(lang==='mr')localizeMarathiSafely(document.body);
@@ -258,12 +340,14 @@ window.kumbhaSetLanguage=function(code){
   else if(lang==='kn')applyKannadaText(document.body);
   else if(lang==='te')applyTeluguText(document.body);
   else if(lang==='ta')applyTamilText(document.body);
+  else if(lang==='bho'||lang==='mai')applyBhoMaiText(document.body);
  }catch(error){
   console.error('Kumbha Mitra language switch failed:',error);
   const status=$('languageLabel');
   if(status)status.textContent='Language update issue. Please refresh the page.';
  }finally{
   observers.forEach(observer=>{try{observer.observe(document.body,{subtree:true,childList:true});}catch(error){console.warn('Language observer could not restart:',error);}});
+  try{bhoMaiObserver.disconnect();if(lang==='bho'||lang==='mai'){applyBhoMaiText(document.body);bhoMaiObserver.observe(document.body,{subtree:true,childList:true});}}catch(error){console.warn('Bhojpuri/Maithili observer could not restart:',error);}
  }
 };document.querySelectorAll('[data-lang]').forEach(button=>{button.addEventListener('click',event=>{event.preventDefault();const code=button.dataset.lang;if(typeof window.kumbhaSetLanguage==='function')window.kumbhaSetLanguage(code);});});
 const nearbyShopCategories={
@@ -273,7 +357,9 @@ const nearbyShopCategories={
  gu:['કરિયાણા અને જનરલ સ્ટોર','રેસ્ટોરન્ટ અને ખાણીપીણી','બેકરી અને કેકની દુકાનો','મીઠાઈની દુકાનો','ફળની દુકાનો','દરજીની દુકાનો','કપડાં અને ફૂટવેર','ઇમિટેશન જ્વેલરીની દુકાનો','કોસ્મેટિક્સ અને બ્યુટી સ્ટોર','મેડિકલ અને ફાર્મસી','પાણી અને દૈનિક જરૂરિયાતો','મોબાઇલ દુકાનો અને રિપેર','ફોટોકોપી, પ્રિન્ટિંગ અને સ્ટેશનરી','ભેટ અને સ્મૃતિચિહ્નની દુકાનો','લોન્ડ્રી અને ડ્રાય ક્લીનિંગ','સલૂન અને વાળંદ','ચશ્માની દુકાનો','બેગ અને પ્રવાસ સામાન','પૂજા સામગ્રીની દુકાનો','ફૂલ અને હારની દુકાનો'],
  kn:['ಕಿರಾಣಿ ಮತ್ತು ಜನರಲ್ ಸ್ಟೋರ್‌ಗಳು','ರೆಸ್ಟೋರೆಂಟ್ ಮತ್ತು ಆಹಾರ ಮಳಿಗೆಗಳು','ಬೇಕರಿ ಮತ್ತು ಕೇಕ್ ಅಂಗಡಿಗಳು','ಸಿಹಿತಿಂಡಿ ಅಂಗಡಿಗಳು','ಹಣ್ಣಿನ ಅಂಗಡಿಗಳು','ಟೈಲರಿಂಗ್ ಅಂಗಡಿಗಳು','ಬಟ್ಟೆ ಮತ್ತು ಪಾದರಕ್ಷೆ ಅಂಗಡಿಗಳು','ಇಮಿಟೇಶನ್ ಆಭರಣ ಅಂಗಡಿಗಳು','ಕಾಸ್ಮೆಟಿಕ್ಸ್ ಮತ್ತು ಸೌಂದರ್ಯ ಮಳಿಗೆಗಳು','ಮೆಡಿಕಲ್ ಮತ್ತು ಫಾರ್ಮಸಿ','ನೀರು ಮತ್ತು ದೈನಂದಿನ ಅಗತ್ಯಗಳು','ಮೊಬೈಲ್ ಅಂಗಡಿಗಳು ಮತ್ತು ದುರಸ್ತಿ','ಫೋಟೋಕಾಪಿ, ಪ್ರಿಂಟಿಂಗ್ ಮತ್ತು ಸ್ಟೇಷನರಿ','ಉಡುಗೊರೆ ಮತ್ತು ಸ್ಮರಣಿಕೆ ಅಂಗಡಿಗಳು','ಲಾಂಡ್ರಿ ಮತ್ತು ಡ್ರೈ ಕ್ಲೀನಿಂಗ್','ಸಲೂನ್ ಮತ್ತು ಕ್ಷೌರಿಕ ಅಂಗಡಿಗಳು','ಕಣ್ಣಿನ ಕನ್ನಡಕ ಅಂಗಡಿಗಳು','ಲಗೇಜ್ ಮತ್ತು ಪ್ರಯಾಣ ಸಾಮಗ್ರಿಗಳು','ಪೂಜಾ ಸಾಮಗ್ರಿ ಅಂಗಡಿಗಳು','ಹೂವು ಮತ್ತು ಹಾರಗಳ ಅಂಗಡಿಗಳು'],
  te:['కిరాణా & జనరల్ స్టోర్లు','రెస్టారెంట్లు & ఆహారశాలలు','బేకరీ & కేక్ దుకాణాలు','మిఠాయి దుకాణాలు','పండ్ల దుకాణాలు','టైలరింగ్ దుకాణాలు','దుస్తులు & పాదరక్షల దుకాణాలు','ఇమిటేషన్ నగల దుకాణాలు','కాస్మెటిక్స్ & బ్యూటీ స్టోర్లు','మెడికల్ & ఫార్మసీలు','నీరు & రోజువారీ అవసరాలు','మొబైల్ దుకాణాలు & మరమ్మత్తు','ఫోటోకాపీ, ప్రింటింగ్ & స్టేషనరీ','బహుమతులు & జ్ఞాపికల దుకాణాలు','లాండ్రీ & డ్రై క్లీనింగ్','సలూన్లు & బార్బర్ షాపులు','కళ్లద్దాల దుకాణాలు','లగేజీ & ప్రయాణ ఉపకరణాలు','పూజా సామగ్రి దుకాణాలు','పూలు & హారాల దుకాణాలు'],
- ta:['மளிகை மற்றும் பொது கடைகள்','உணவகங்கள் மற்றும் உணவகக் கடைகள்','பேக்கரி மற்றும் கேக் கடைகள்','இனிப்புக் கடைகள்','பழக் கடைகள்','தையல் கடைகள்','ஆடை மற்றும் காலணி கடைகள்','இமிடேஷன் நகைக் கடைகள்','அழகுசாதனப் பொருட்கள் கடைகள்','மருந்தகங்கள்','குடிநீர் மற்றும் அன்றாடத் தேவைகள்','மொபைல் கடைகள் மற்றும் பழுதுபார்ப்பு','நகலெடுப்பு, அச்சிடுதல் மற்றும் எழுதுபொருள்','பரிசு மற்றும் நினைவுப் பொருள் கடைகள்','சலவை மற்றும் டிரை கிளீனிங்','அழகு நிலையங்கள் மற்றும் முடிதிருத்தகங்கள்','கண்ணாடிக் கடைகள்','பயணப் பைகள் மற்றும் பயணப் பொருட்கள்','பூஜைப் பொருள் கடைகள்','மலர் மற்றும் மாலை கடைகள்']
+ ta:['மளிகை மற்றும் பொது கடைகள்','உணவகங்கள் மற்றும் உணவகக் கடைகள்','பேக்கரி மற்றும் கேக் கடைகள்','இனிப்புக் கடைகள்','பழக் கடைகள்','தையல் கடைகள்','ஆடை மற்றும் காலணி கடைகள்','இமிடேஷன் நகைக் கடைகள்','அழகுசாதனப் பொருட்கள் கடைகள்','மருந்தகங்கள்','குடிநீர் மற்றும் அன்றாடத் தேவைகள்','மொபைல் கடைகள் மற்றும் பழுதுபார்ப்பு','நகலெடுப்பு, அச்சிடுதல் மற்றும் எழுதுபொருள்','பரிசு மற்றும் நினைவுப் பொருள் கடைகள்','சலவை மற்றும் டிரை கிளீனிங்','அழகு நிலையங்கள் மற்றும் முடிதிருத்தகங்கள்','கண்ணாடிக் கடைகள்','பயணப் பைகள் மற்றும் பயணப் பொருட்கள்','பூஜைப் பொருள் கடைகள்','மலர் மற்றும் மாலை கடைகள்'],
+ bho:[['🛒','किराना आ जनरल स्टोर','grocery stores and kirana shops'],['🍽️','रेस्टोरेंट आ खाना','restaurants and food outlets'],['🥐','बेकरी आ केक दुकान','bakeries and cake shops'],['🍬','मिठाई के दुकान','sweet shops and mithai stores'],['🍎','फल के दुकान','fruit shops and fruit markets'],['🧵','सिलाई-दर्जी के दुकान','tailors and tailoring shops'],['👕','कपड़ा आ जूता-चप्पल','clothing and footwear stores'],['💍','इमिटेशन गहना के दुकान','imitation jewellery shops'],['💄','सिंगार आ सुंदरता के सामान','cosmetics and beauty supply stores'],['💊','दवाई के दुकान','medical stores and pharmacies'],['💧','पानी आ रोजमर्रा के सामान','packaged drinking water and daily needs stores'],['📱','मोबाइल आ मरम्मत','mobile phone shops and repair'],['🖨️','फोटोकॉपी, छपाई आ स्टेशनरी','photocopy printing and stationery shops'],['🎁','उपहार आ यादगार के दुकान','gift shops and souvenir stores'],['🧺','कपड़ा धुलाई आ ड्राई क्लीनिंग','laundry and dry cleaning services'],['💈','सैलून आ नाई के दुकान','salons and barber shops'],['👓','चश्मा के दुकान','optical shops and eyewear stores'],['🧳','सामान आ सफर के चीज','luggage and travel accessories shops'],['🪔','पूजा के सामान','pooja samagri and puja item shops'],['💐','फूल आ माला के दुकान','flower shops and garland sellers']],
+ mai:[['🛒','किराना आ जनरल स्टोर','grocery stores and kirana shops'],['🍽️','भोजनालय आ रेस्टोरेंट','restaurants and food outlets'],['🥐','बेकरी आ केकक दोकान','bakeries and cake shops'],['🍬','मिठाइक दोकान','sweet shops and mithai stores'],['🍎','फल-फरक दोकान','fruit shops and fruit markets'],['🧵','सिलाइ-दर्जीक दोकान','tailors and tailoring shops'],['👕','कपड़ा आ जुत्ता-चप्पल','clothing and footwear stores'],['💍','नकली गहनाक दोकान','imitation jewellery shops'],['💄','प्रसाधन आ सौन्दर्य सामान','cosmetics and beauty supply stores'],['💊','दवाइक दोकान','medical stores and pharmacies'],['💧','पानि आ दैनिक उपयोगक सामान','packaged drinking water and daily needs stores'],['📱','मोबाइल आ मरम्मतिक दोकान','mobile phone shops and repair'],['🖨️','फोटोकॉपी, छपाइ आ स्टेशनरी','photocopy printing and stationery shops'],['🎁','उपहार आ स्मृति-चिह्नक दोकान','gift shops and souvenir stores'],['🧺','कपड़ा धुलाई आ ड्राइ क्लीनिंग','laundry and dry cleaning services'],['💈','सैलून आ नापितक दोकान','salons and barber shops'],['👓','चश्माक दोकान','optical shops and eyewear stores'],['🧳','सामान आ यात्राक सामग्री','luggage and travel accessories shops'],['🪔','पूजा-सामग्रीक दोकान','pooja samagri and puja item shops'],['💐','फूल आ मालाक दोकान','flower shops and garland sellers']]
 };
 const nearbyShopUi={
  en:['Nearby Shops & Services','Choose one of 20 business categories to search Google Maps near your confirmed location. Search target: 2 km.','Please confirm your current location in I HAVE ARRIVED first.','Google Maps controls the results; some results may be outside 2 km. Check the actual distance, opening hours and availability before visiting.','Close','Select a business category','Choose a category','Search nearby shops ↗','Please choose a business category first.'],
@@ -282,8 +368,16 @@ const nearbyShopUi={
  gu:['નજીકની દુકાનો અને સેવાઓ','તમારા પુષ્ટિ કરેલા સ્થાનની નજીક Google Maps પર 20 પ્રકારની દુકાનો શોધો. શોધનું લક્ષ્ય: 2 km.','પહેલા I HAVE ARRIVED માં તમારું વર્તમાન સ્થાન પુષ્ટિ કરો.','Google Maps પરિણામો નિયંત્રિત કરે છે; કેટલાક પરિણામો 2 kmથી બહાર હોઈ શકે છે. જતાં પહેલાં અંતર, સમય અને ઉપલબ્ધતા તપાસો.','બંધ કરો','વ્યવસાયની શ્રેણી પસંદ કરો','શ્રેણી પસંદ કરો','નજીકની દુકાનો શોધો ↗','કૃપા કરીને પહેલાં વ્યવસાયની શ્રેણી પસંદ કરો.'],
  kn:['ಹತ್ತಿರದ ಅಂಗಡಿಗಳು ಮತ್ತು ಸೇವೆಗಳು','ನೀವು ದೃಢಪಡಿಸಿದ ಸ್ಥಳದ ಬಳಿ Google Maps ನಲ್ಲಿ 20 ವರ್ಗಗಳ ಅಂಗಡಿಗಳನ್ನು ಹುಡುಕಿ. ಹುಡುಕಾಟದ ಗುರಿ: 2 km.','ಮೊದಲು I HAVE ARRIVED ನಲ್ಲಿ ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳವನ್ನು ದೃಢಪಡಿಸಿ.','Google Maps ಫಲಿತಾಂಶಗಳನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ; ಕೆಲವು ಫಲಿತಾಂಶಗಳು 2 km ಗಿಂತ ಹೊರಗಿರಬಹುದು. ಹೋಗುವ ಮೊದಲು ದೂರ, ಸಮಯ ಮತ್ತು ಲಭ್ಯತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.','ಮುಚ್ಚಿ','ವ್ಯವಹಾರದ ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ','ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ','ಹತ್ತಿರದ ಅಂಗಡಿಗಳನ್ನು ಹುಡುಕಿ ↗','ದಯವಿಟ್ಟು ಮೊದಲು ವ್ಯವಹಾರದ ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.'],
  te:['సమీపంలోని దుకాణాలు & సేవలు','మీరు నిర్ధారించిన ప్రదేశం దగ్గర Google Mapsలో 20 వర్గాల దుకాణాలను వెతకండి. శోధన లక్ష్యం: 2 km.','ముందుగా I HAVE ARRIVED లో మీ ప్రస్తుత స్థానాన్ని నిర్ధారించండి.','Google Maps ఫలితాలను నియంత్రిస్తుంది; కొన్ని ఫలితాలు 2 km దాటి ఉండవచ్చు. వెళ్లే ముందు దూరం, సమయాలు, లభ్యతను తనిఖీ చేయండి.','మూసివేయి','వ్యాపార వర్గాన్ని ఎంచుకోండి','వర్గాన్ని ఎంచుకోండి','సమీపంలోని దుకాణాలను వెతకండి ↗','దయచేసి ముందుగా వ్యాపార వర్గాన్ని ఎంచుకోండి.'],
- ta:['அருகிலுள்ள கடைகள் மற்றும் சேவைகள்','நீங்கள் உறுதிப்படுத்திய இடத்திற்கு அருகில் Google Maps-இல் 20 வகை கடைகளைத் தேடுங்கள். தேடல் இலக்கு: 2 km.','முதலில் I HAVE ARRIVED பகுதியில் உங்கள் தற்போதைய இடத்தை உறுதிப்படுத்தவும்.','Google Maps முடிவுகளை கட்டுப்படுத்துகிறது; சில முடிவுகள் 2 km-க்கு வெளியே இருக்கலாம். செல்லும் முன் தூரம், நேரம் மற்றும் கிடைப்பதைச் சரிபார்க்கவும்.','மூடு','வணிக வகையைத் தேர்ந்தெடுக்கவும்','ஒரு வகையைத் தேர்ந்தெடுக்கவும்','அருகிலுள்ள கடைகளைத் தேடு ↗','முதலில் வணிக வகையைத் தேர்ந்தெடுக்கவும்.']
+ ta:['அருகிலுள்ள கடைகள் மற்றும் சேவைகள்','நீங்கள் உறுதிப்படுத்திய இடத்திற்கு அருகில் Google Maps-இல் 20 வகை கடைகளைத் தேடுங்கள். தேடல் இலக்கு: 2 km.','முதலில் I HAVE ARRIVED பகுதியில் உங்கள் தற்போதைய இடத்தை உறுதிப்படுத்தவும்.','Google Maps முடிவுகளை கட்டுப்படுத்துகிறது; சில முடிவுகள் 2 km-க்கு வெளியே இருக்கலாம். செல்லும் முன் தூரம், நேரம் மற்றும் கிடைப்பதைச் சரிபார்க்கவும்.','மூடு','வணிக வகையைத் தேர்ந்தெடுக்கவும்','ஒரு வகையைத் தேர்ந்தெடுக்கவும்','அருகிலுள்ள கடைகளைத் தேடு ↗','முதலில் வணிக வகையைத் தேர்ந்தெடுக்கவும்.'],
+ bho:['नजदीक के दुकान आ सेवा','रउआ के पक्का कइल जगह के लगे Google Maps पर 20 तरह के दुकान खोजीं। खोज के लक्ष्य: 2 km।','पहिले I HAVE ARRIVED में आपन अभी के जगह पक्का करीं।','Google Maps नतीजा देखावेला; कुछ नतीजा 2 km से बाहर हो सकेला। जाए से पहिले दूरी, समय आ उपलब्धता जाँच लीं।','बंद करीं','दुकान के किसिम चुनीं','किसिम चुनीं','नजदीक के दुकान खोजीं ↗','पहिले दुकान के किसिम चुनीं।'],
+ mai:['नजदीकक दोकान आ सेवा','अहाँक निश्चित कएल स्थानक लग Google Maps पर 20 प्रकारक दोकान खोजू। खोजक लक्ष्य: 2 km।','पहिने I HAVE ARRIVED मे अपन वर्तमान स्थान निश्चित करू।','Google Maps परिणाम देखबैत अछि; किछु परिणाम 2 km सँ बाहर भऽ सकैत अछि। जाएसँ पहिने दूरी, समय आ उपलब्धता जाँचू।','बन्द करू','दोकानक प्रकार चुनू','प्रकार चुनू','नजदीकक दोकान खोजू ↗','पहिने दोकानक प्रकार चुनू।']
 };
+const BHO_MAI_TEXT={
+ bho:{'Accommodation type':'रहे के इंतजाम के किसिम','Budget':'बजट','Standard hotels':'साधारण होटल','Premium hotels':'बढ़िया होटल','Dormitories':'डॉरमेट्री','Dharamshalas':'धर्मशाला','Dharamshalas (not listed for Nashik Road)':'धर्मशाला (नासिक रोड खातिर सूची में नइखे)','Budget per person / night (dormitories) or room / night (hotels)':'डॉरमेट्री में प्रति आदमी / रात भा होटल में कमरा / रात के खर्च','Any budget':'कवनो बजट','Under ₹300':'₹300 से कम','₹300 to ₹500':'₹300 से ₹500','₹500 to ₹1,000':'₹500 से ₹1,000','₹1,000 to ₹2,000':'₹1,000 से ₹2,000','Above ₹2,000':'₹2,000 से ऊपर','Search accommodation on Google Maps ↗':'Google Maps पर रहे के जगह खोजीं ↗','Map listings and prices may be incomplete or outdated. Contact the property directly to confirm room rent, availability and booking terms. Kumbha Mitra does not currently verify or book rooms.':'नक्शा पर जगह आ किराया के जानकारी अधूरा भा पुरान हो सकेला। कमरा के किराया, उपलब्धता आ बुकिंग के शर्त सीधे जगह वाला से पक्का करीं। कुंभ मित्र अभी कमरा के जाँच भा बुकिंग नइखे करत।','Search nearby shops ↗':'नजदीक के दुकान खोजीं ↗','Please confirm your current location in I HAVE ARRIVED first.':'पहिले I HAVE ARRIVED में आपन अभी के जगह पक्का करीं।','Please choose a business category first.':'पहिले दुकान के किसिम चुनीं।','Google Maps controls the results; some results may be outside 2 km. Check the actual distance, opening hours and availability before visiting.':'Google Maps नतीजा देखावेला; कुछ नतीजा 2 km से बाहर हो सकेला। जाए से पहिले दूरी, खुलल रहे के समय आ उपलब्धता जाँच लीं।'},
+ mai:{'Accommodation type':'रहबाक व्यवस्थाक प्रकार','Budget':'बजट','Standard hotels':'सामान्य होटल','Premium hotels':'प्रीमियम होटल','Dormitories':'डॉरमेट्री','Dharamshalas':'धर्मशाला','Dharamshalas (not listed for Nashik Road)':'धर्मशाला (नासिक रोड लेल सूचीबद्ध नहि)','Budget per person / night (dormitories) or room / night (hotels)':'डॉरमेट्रीमे प्रति व्यक्ति / राति वा होटलमे कमरा / रातिक बजट','Any budget':'कोनो बजट','Under ₹300':'₹300 सँ कम','₹300 to ₹500':'₹300 सँ ₹500','₹500 to ₹1,000':'₹500 सँ ₹1,000','₹1,000 to ₹2,000':'₹1,000 सँ ₹2,000','Above ₹2,000':'₹2,000 सँ बेसी','Search accommodation on Google Maps ↗':'Google Maps पर रहबाक जगह खोजू ↗','Map listings and prices may be incomplete or outdated. Contact the property directly to confirm room rent, availability and booking terms. Kumbha Mitra does not currently verify or book rooms.':'नक्शाक सूची आ किराया अधूरा वा पुरान भऽ सकैत अछि। कमरा भाड़ा, उपलब्धता आ बुकिंगक शर्त सीधे सेवा देनिहारसँ निश्चित करू। कुंभ मित्र एखन कमरा जाँचैत वा बुक करैत नहि अछि।','Search nearby shops ↗':'नजदीकक दोकान खोजू ↗','Please confirm your current location in I HAVE ARRIVED first.':'पहिने I HAVE ARRIVED मे अपन वर्तमान स्थान निश्चित करू।','Please choose a business category first.':'पहिने दोकानक प्रकार चुनू।','Google Maps controls the results; some results may be outside 2 km. Check the actual distance, opening hours and availability before visiting.':'Google Maps परिणाम देखबैत अछि; किछु परिणाम 2 km सँ बाहर भऽ सकैत अछि। जाएसँ पहिने दूरी, खुलबाक समय आ उपलब्धता जाँचू।'}
+};
+function applyBhoMaiText(root=document.body){if(!['bho','mai'].includes(lang)||!root)return;const dict=BHO_MAI_TEXT[lang];const translate=node=>{if(node.nodeType!==Node.TEXT_NODE)return;const raw=node.nodeValue;const trimmed=raw.trim();if(dict[trimmed])node.nodeValue=raw.replace(trimmed,dict[trimmed]);};if(root.nodeType===Node.TEXT_NODE)translate(root);else{const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode()))translate(node);if(root.querySelectorAll){root.querySelectorAll('option').forEach(el=>{const v=el.textContent.trim();if(dict[v])el.textContent=dict[v];});root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>['placeholder','title','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&dict[v])el.setAttribute(a,dict[v]);}));}}}
+const bhoMaiObserver=new MutationObserver(records=>{if(!['bho','mai'].includes(lang))return;for(const r of records)for(const n of r.addedNodes)if(n.nodeType===Node.ELEMENT_NODE||n.nodeType===Node.TEXT_NODE)applyBhoMaiText(n);});
 function renderNearbyShopCategories(){
  const names=nearbyShopCategories[lang]||nearbyShopCategories.en;
  const base=nearbyShopCategories.en;
