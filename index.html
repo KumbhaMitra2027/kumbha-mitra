@@ -229,8 +229,21 @@ if(i===2){const panel=document.createElement('div');panel.className='item';panel
 <option value="Yeola and Chandwad, Nashik district">Yeola &amp; Chandwad</option>
 </select><label for="stayType" style="display:block;font-weight:700;margin:10px 0 5px">Accommodation type</label><select id="stayType" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="budget hotels and lodges">Budget</option><option value="standard hotels">Standard hotels</option><option value="premium hotels">Premium hotels</option><option value="dormitory accommodation">Dormitories</option><option value="dharamshalas">Dharamshalas</option></select><label for="stayBudget" style="display:block;font-weight:700;margin:10px 0 5px">Budget per person / night (dormitories) or room / night (hotels)</label><select id="stayBudget" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="">Any budget</option><option value="under ₹300">Under ₹300</option><option value="₹300 to ₹500">₹300–₹500</option><option value="₹500 to ₹1,000">₹500–₹1,000</option><option value="₹1,000 to ₹2,000">₹1,000–₹2,000</option><option value="above ₹2,000">Above ₹2,000</option></select><button class="btn green" id="staySearch" type="button" style="width:100%;margin-top:12px">Search accommodation on Google Maps ↗</button><p style="font-size:12px;color:var(--muted);margin-bottom:0">Map listings and prices may be incomplete or outdated. Contact the property directly to confirm room rent, availability and booking terms. Kumbha Mitra does not currently verify or book rooms.</p>`;$('detailList').appendChild(panel);const stayTypeSelect=$('stayType');const dharamshalaOption=[...stayTypeSelect.options].find(o=>o.value==='dharamshalas');const updateStayTypes=()=>{const isNashikRoad=$('stayArea').value==='Nashik Road and Deolali, Nashik';dharamshalaOption.disabled=isNashikRoad;dharamshalaOption.textContent=isNashikRoad?'Dharamshalas (not listed for Nashik Road)':'Dharamshalas';if(isNashikRoad&&stayTypeSelect.value==='dharamshalas')stayTypeSelect.value='budget hotels and lodges'};$('stayArea').addEventListener('change',updateStayTypes);updateStayTypes();$('staySearch').onclick=()=>{const area=$('stayArea').value;const type=$('stayType').value;const budget=$('stayBudget').value;const budgetText=budget?' with prices '+budget:'';window.open(mapsSearch(type+' in '+area+budgetText),'_blank','noopener')};}window.scrollTo(0,0)}
 $('back').onclick=()=>{$('detail').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo(0,0)};
+function saveKumbhaLanguagePreference(code){
+ try{localStorage.setItem('kumbha_mitra_language',code);}catch(storageError){console.warn('Local storage unavailable for language preference:',storageError);}
+ try{document.cookie='kumbha_mitra_language='+encodeURIComponent(code)+'; Max-Age=31536000; Path=/; SameSite=Lax';}catch(cookieError){console.warn('Cookie storage unavailable for language preference:',cookieError);}
+ try{window.name='kumbha_mitra_language='+code;}catch(nameError){}
+}
+function readKumbhaLanguagePreference(){
+ try{const value=localStorage.getItem('kumbha_mitra_language');if(value)return value;}catch(storageError){}
+ try{const match=document.cookie.match(/(?:^|;\\s*)kumbha_mitra_language=([^;]+)/);if(match)return decodeURIComponent(match[1]);}catch(cookieError){}
+ try{const match=window.name.match(/(?:^|&)kumbha_mitra_language=([a-z]+)/);if(match)return match[1];}catch(nameError){}
+ return '';
+}
 window.kumbhaSetLanguage=function(code){
  if(!Object.prototype.hasOwnProperty.call(DATA,code)||!DATA[code]){console.error('Unknown Kumbha Mitra language:',code);return;}
+ // Save immediately, before rendering, so a later translation error cannot lose the choice.
+ saveKumbhaLanguagePreference(code);
  const observers=[mrObserver,hiObserver,guObserver,knObserver,teObserver,taObserver];
  try{
   observers.forEach(observer=>{observer.disconnect();observer.takeRecords();});
@@ -253,7 +266,6 @@ window.kumbhaSetLanguage=function(code){
   observers.forEach(observer=>{try{observer.observe(document.body,{subtree:true,childList:true});}catch(error){console.warn('Language observer could not restart:',error);}});
  }
 };document.querySelectorAll('[data-lang]').forEach(button=>{button.addEventListener('click',event=>{event.preventDefault();const code=button.dataset.lang;if(typeof window.kumbhaSetLanguage==='function')window.kumbhaSetLanguage(code);});});
-
 const nearbyShopCategories={
  en:[['🛒','General & Kirana Stores','grocery stores and kirana shops'],['🍽️','Restaurants & Food','restaurants and food outlets'],['🥐','Bakery & Cake Shops','bakeries and cake shops'],['🍬','Sweet Shops','sweet shops and mithai stores'],['🍎','Fruit Shops','fruit shops and fruit markets'],['🧵','Tailoring Shops','tailors and tailoring shops'],['👕','Clothing & Footwear','clothing and footwear stores'],['💍','Imitation Jewellery Shops','imitation jewellery shops'],['💄','Cosmetics & Beauty Stores','cosmetics and beauty supply stores'],['💊','Medical & Pharmacies','medical stores and pharmacies'],['💧','Water & Daily Needs','packaged drinking water and daily needs stores'],['📱','Mobile Shops & Repair','mobile phone shops and repair'],['🖨️','Photocopy, Printing & Stationery','photocopy printing and stationery shops'],['🎁','Gift Shops & Souvenir Stores','gift shops and souvenir stores'],['🧺','Laundry & Dry Cleaning','laundry and dry cleaning services'],['💈','Salons & Barber Shops','salons and barber shops'],['👓','Optical Shops','optical shops and eyewear stores'],['🧳','Luggage & Travel Accessories','luggage and travel accessories shops'],['🪔','Pooja Samagri Shops','pooja samagri and puja item shops'],['💐','Flower & Garland Shops','flower shops and garland sellers']],
  hi:['किराना और जनरल स्टोर','रेस्टोरेंट और भोजनालय','बेकरी और केक की दुकानें','मिठाई की दुकानें','फल की दुकानें','टेलरिंग की दुकानें','कपड़े और फुटवियर','इमिटेशन ज्वेलरी','कॉस्मेटिक्स और ब्यूटी स्टोर','मेडिकल और फार्मेसी','पानी और दैनिक जरूरतें','मोबाइल दुकानें और रिपेयर','फोटोकॉपी, प्रिंटिंग और स्टेशनरी','गिफ्ट और स्मृति-चिह्न दुकानें','लॉन्ड्री और ड्राई क्लीनिंग','सैलून और नाई की दुकानें','चश्मे की दुकानें','बैग और यात्रा सामान','पूजा सामग्री की दुकानें','फूल और माला की दुकानें'],
@@ -993,6 +1005,8 @@ if(lang==='hi')applyHindiText(document.body);
 if(lang==='gu')applyGujaratiText(document.body);
 if(lang==='te')applyTeluguText(document.body);
 if(lang==='ta')applyTamilText(document.body);
+// Restore the previously selected language only after all language observers and dictionaries are initialized.
+const savedLanguage=readKumbhaLanguagePreference();if(savedLanguage&&Object.prototype.hasOwnProperty.call(DATA,savedLanguage)){window.kumbhaSetLanguage(savedLanguage);}
 </script>
 <script>
 (async function () {
