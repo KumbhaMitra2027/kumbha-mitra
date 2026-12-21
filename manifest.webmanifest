@@ -1,0 +1,10 @@
+{
+  "name": "Kumbha Mitra | कुंभ मित्र",
+  "short_name": "Kumbha Mitra",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf6ff",
+  "theme_color": "#1677b8",
+  "description": "Your trusted digital companion for your Kumbh journey."
+}

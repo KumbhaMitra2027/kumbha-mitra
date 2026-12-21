@@ -89,9 +89,19 @@ body{background-color:#8cccf5!important;background-image:linear-gradient(rgba(22
 .app{background:rgba(255,255,255,.84)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .panel,.tile,.item,.welcome,.quick-emergency{background-color:rgba(255,255,255,.96)}
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1677b8">
+
+<style>
+#offlineStatus{display:none;margin:10px auto 14px;padding:10px 14px;max-width:900px;border:1px solid #d79b35;border-radius:12px;background:#fff4d9;color:#694600;font-weight:700;text-align:center;font-size:14px;line-height:1.45}
+#offlineStatus.show{display:block}
+#offlineStatus small{display:block;font-weight:500;margin-top:3px}
+</style>
 </head>
 <body><main class="app">
 <header class="hero"><div class="top"><div class="year">2027</div></div><div class="hero-kicker">✦ YOUR PERSONAL KUMBH TRAVEL ASSISTANT ✦</div><h1 id="siteName">Kumbha Mitra</h1><p id="tagline">Your trusted digital companion for your Kumbh journey.</p><div class="language-wrap"><span id="languageLabel">Choose your language</span><div class="langs"><button type="button" class="active" data-lang="en">English</button><button type="button" data-lang="mr">मराठी</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="gu">ગુજરાતી</button><button type="button" data-lang="bho">भोजपुरी</button><button type="button" data-lang="mai">मैथिली</button><button type="button" data-lang="kn">ಕನ್ನಡ</button><button type="button" data-lang="te">తెలుగు</button><button type="button" data-lang="ta">தமிழ்</button></div></div></header>
+<div id="offlineStatus" role="status" aria-live="polite"><span id="offlineTitle"></span><small id="offlineDetail"></small></div>
+
 <section id="home" class="content"><div class="welcome"><div><h2 id="welcome">Welcome to Nashik</h2><p id="intro">Choose the help you need.</p></div><span class="tag">Kumbha Mitra</span></div><div class="quick-emergency"><div><strong id="quickEmergencyTitle">Need help urgently?</strong><small id="quickEmergencyDesc">Emergency assistance is one tap away.</small></div><div class="quick-actions"><a class="quick-call" href="tel:112">☎ <span id="quick112">Call 112</span></a><a class="quick-ambulance" href="tel:108">✚ <span id="quick108">Ambulance 108</span></a><a class="quick-hospitals" href="https://www.google.com/maps/search/?api=1&query=hospitals+near+me" target="_blank" rel="noopener">⌖ <span id="quickHospitals">Find hospitals</span></a></div></div><div class="panel" id="arrivalGuide"><h3>🚆 I HAVE ARRIVED</h3><p>First detect your current location, or enter it manually if location access is unavailable. Then choose what you need.</p><div class="item" style="margin-top:8px"><label for="arrivalCurrentLocation" style="display:block;font-weight:800;margin-bottom:6px">Your current location</label><input id="arrivalCurrentLocation" type="text" placeholder="Enter area, landmark or full address" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"><button type="button" class="btn" id="arrivalSubmitLocation" style="display:flex;width:100%;min-height:48px;margin-top:10px;background:#a95d28;color:#ffffff;border:2px solid #75421f;font-size:14px;font-weight:850;letter-spacing:.2px">✓ SUBMIT MANUAL LOCATION</button><button type="button" class="btn soft" id="arrivalUseGps" style="width:100%;margin-top:8px">Use my current location</button><small id="arrivalGpsStatus" style="display:block;margin-top:6px"></small></div><div id="arrivalChoice" class="item hidden" style="margin-top:12px"><strong id="arrivalChoiceTitle">Choose your destination</strong><div id="arrivalChoiceControls" style="margin-top:9px"></div><div id="arrivalChoiceNote" class="notice"></div></div><div class="notice">Google Maps searches show places and suggested routes; they do not confirm Kumbh shuttle operations, fares, pickup points or road permissions. Follow current official Kumbh instructions.</div></div></div><div id="arrivalNeedsWrap"><h3 style="margin-top:16px">What would you like to do?</h3><div class="grid" id="tiles">
 <button class="tile" type="button" data-home-card="0" onclick="openSection(1,'Pilgrimage Places')"><span class="ico">🛕</span><strong>Pilgrimage Places</strong><small>Temples, ghats and sacred sites</small></button>
 <button class="tile" type="button" data-home-card="1" onclick="openSection(2,'Accommodation')"><span class="ico">🛏️</span><strong>Accommodation</strong><small>Search hotels and dharamshalas</small></button>
@@ -293,7 +303,19 @@ Object.keys(EXTRA).forEach(k=>{DATA[k].nearItems=EXTRA[k].nearItems;});
  ]};
 let lang='en';const $=id=>document.getElementById(id);const mapsSearch=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);const directions=q=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);
 const SITE_NAMES={en:'Kumbha Mitra',mr:'कुंभ मित्र',hi:'कुंभ मित्र',gu:'કુંભ મિત્ર',bho:'कुंभ मित्र',mai:'कुंभ मित्र',kn:'ಕುಂಭ ಮಿತ್ರ',te:'కుంభ మిత్ర',ta:'கும்ப மித்ரா'};
-function render(){const t=DATA[lang];document.documentElement.lang=lang;$('siteName').textContent=SITE_NAMES[lang]||SITE_NAMES.en;[['tagline',t.tag],['welcome',t.welcome],['intro',t.intro],['languageLabel',t.languageLabel],['quickEmergencyTitle',t.quickEmergencyTitle],['quickEmergencyDesc',t.quickEmergencyDesc],['quick112',t.quick112],['quick108',t.quick108],['quickHospitals',t.quickHospitals],['nearTitle',t.near],['nearDesc',t.nearDesc],['hotelTitle',t.hotel],['hotelDesc',t.hotelDesc],['hotelInput',null],['hotelHelp',t.hotelHelp],['hotelSearch',t.hotelSearch],['saveHotel',t.save],['hotelGo',t.directions],['hotelClear',t.clear],['shareTitle',t.share],['shareDesc',t.shareDesc],['officialTitle',t.official],['officialDesc',t.officialDesc],['emTitle',t.em],['emDesc',t.emDesc],['backLabel',t.back]].forEach(([id,v])=>{if(v!==null&&$(id))$(id).textContent=v});$('hotelInput').placeholder=t.hotelPlaceholder;document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+const OFFLINE_TEXT={
+en:{title:'You are using Kumbha Mitra offline.',detail:'Saved information is available. Maps, live location searches and fresh updates need internet.'},
+mr:{title:'तुम्ही कुंभ मित्र ऑफलाइन वापरत आहात.',detail:'जतन केलेली माहिती उपलब्ध आहे. नकाशे, थेट स्थान शोध आणि नवीन अपडेटसाठी इंटरनेट आवश्यक आहे.'},
+hi:{title:'आप कुंभ मित्र ऑफलाइन इस्तेमाल कर रहे हैं।',detail:'सहेजी गई जानकारी उपलब्ध है। मैप, लाइव लोकेशन खोज और नए अपडेट के लिए इंटरनेट जरूरी है।'},
+gu:{title:'તમે કુંભ મિત્ર ઑફલાઇન વાપરી રહ્યા છો.',detail:'સાચવેલી માહિતી ઉપલબ્ધ છે. નકશા, લાઇવ સ્થાન શોધ અને નવા અપડેટ માટે ઇન્ટરનેટ જરૂરી છે.'},
+bho:{title:'रउआ कुंभ मित्र ऑफलाइन इस्तेमाल करत बानी.',detail:'सेव कइल जानकारी उपलब्ध बा। नक्शा, लाइव लोकेशन खोजे आ नया अपडेट खातिर इंटरनेट जरूरी बा।'},
+mai:{title:'अहाँ कुंभ मित्र ऑफलाइन उपयोग कए रहल छी।',detail:'सहेजल जानकारी उपलब्ध अछि। नक्शा, लाइव लोकेशन खोज आ नया अपडेट लेल इंटरनेट जरूरी अछि।'},
+kn:{title:'ನೀವು ಕುಂಭ ಮಿತ್ರವನ್ನು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಬಳಸುತ್ತಿದ್ದೀರಿ.',detail:'ಉಳಿಸಿದ ಮಾಹಿತಿ ಲಭ್ಯವಿದೆ. ನಕ್ಷೆಗಳು, ಲೈವ್ ಸ್ಥಳ ಹುಡುಕಾಟ ಮತ್ತು ಹೊಸ ನವೀಕರಣಗಳಿಗೆ ಇಂಟರ್ನೆಟ್ ಅಗತ್ಯವಿದೆ.'},
+te:{title:'మీరు కుంభ మిత్రను ఆఫ్‌లైన్‌లో ఉపయోగిస్తున్నారు.',detail:'సేవ్ చేసిన సమాచారం అందుబాటులో ఉంది. మ్యాప్స్, ప్రత్యక్ష లొకేషన్ శోధన, తాజా అప్‌డేట్‌లకు ఇంటర్నెట్ అవసరం.'},
+ta:{title:'நீங்கள் கும்ப மித்ராவை இணையமின்றிப் பயன்படுத்துகிறீர்கள்.',detail:'சேமித்த தகவல்கள் கிடைக்கும். வரைபடம், நேரடி இருப்பிடத் தேடல், புதிய புதுப்பிப்புகளுக்கு இணையம் தேவை.'}
+};
+function updateOfflineStatus(){const box=$('offlineStatus');if(!box)return;const offline=!navigator.onLine;box.classList.toggle('show',offline);const msg=OFFLINE_TEXT[lang]||OFFLINE_TEXT.en;$('offlineTitle').textContent=msg.title;$('offlineDetail').textContent=msg.detail;}
+function render(){const t=DATA[lang];document.documentElement.lang=lang;$('siteName').textContent=SITE_NAMES[lang]||SITE_NAMES.en;[['tagline',t.tag],['welcome',t.welcome],['intro',t.intro],['languageLabel',t.languageLabel],['quickEmergencyTitle',t.quickEmergencyTitle],['quickEmergencyDesc',t.quickEmergencyDesc],['quick112',t.quick112],['quick108',t.quick108],['quickHospitals',t.quickHospitals],['nearTitle',t.near],['nearDesc',t.nearDesc],['hotelTitle',t.hotel],['hotelDesc',t.hotelDesc],['hotelInput',null],['hotelHelp',t.hotelHelp],['hotelSearch',t.hotelSearch],['saveHotel',t.save],['hotelGo',t.directions],['hotelClear',t.clear],['shareTitle',t.share],['shareDesc',t.shareDesc],['officialTitle',t.official],['officialDesc',t.officialDesc],['emTitle',t.em],['emDesc',t.emDesc],['backLabel',t.back]].forEach(([id,v])=>{if(v!==null&&$(id))$(id).textContent=v});$('hotelInput').placeholder=t.hotelPlaceholder;updateOfflineStatus();document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
 const homeCards={
 en:[['🛕','Pilgrimage Places','Temples, ghats and sacred sites','section',1],['🛏️','Accommodation','Search hotels and dharamshalas','section',2],['🍽️','Find Food','Restaurants and places to eat','section',3],['🚻','Basic Facilities','Toilets and drinking-water points','section',8],['🏥','Medical Help','Hospitals, clinics and pharmacies','section',4],['🚌','Local Transport','Buses, official shuttles, taxis and autos','section',5],['🛡️','Safety & Government Help','Official notices, police and emergency support','section',6],['🗺️','Maps & Directions','Search places and open directions','section',7],['🛍️','Nearby Shops & Services','Find shops and everyday services nearby','shops']],
 hi:[['🛕','तीर्थ स्थल','मंदिर, घाट और पवित्र स्थान','section',1],['🛏️','रहने की व्यवस्था','होटल और धर्मशालाएँ खोजें','section',2],['🍽️','भोजन खोजें','रेस्तरां और खाने की जगहें','section',3],['🚻','बुनियादी सुविधाएँ','शौचालय और पीने का पानी','section',8],['🏥','चिकित्सा सहायता','अस्पताल, क्लिनिक और दवाइयाँ','section',4],['🚌','स्थानीय परिवहन','बस, आधिकारिक शटल, टैक्सी और ऑटो','section',5],['🛡️','सुरक्षा और सरकारी सहायता','आधिकारिक सूचना, पुलिस और आपातकालीन सहायता','section',6],['🗺️','नक्शे और रास्ते','स्थान खोजें और दिशा देखें','section',7],['🛍️','आसपास की दुकानें और सेवाएँ','नजदीकी दुकानें और रोज़मर्रा की सेवाएँ','shops']],
@@ -1214,5 +1236,12 @@ const savedLanguage=readKumbhaLanguagePreference();if(savedLanguage&&Object.prot
     output.textContent = "—";
   }
 })();
+</script>
+
+<script>
+window.addEventListener('online',updateOfflineStatus);
+window.addEventListener('offline',updateOfflineStatus);
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('Offline support could not be enabled:',err));});}
+updateOfflineStatus();
 </script>
 </body></html>
